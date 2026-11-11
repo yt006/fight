@@ -1,4 +1,6 @@
-D:\AAAFight\初始框架-双碳管理系统\初始框架-双碳管理系统\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesEquipmentController.java
-D:\AAAFight\初始框架-双碳管理系统\初始框架-双碳管理系统\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesFactoryModelController.java
-D:\AAAFight\初始框架-双碳管理系统\初始框架-双碳管理系统\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesFactoryModelDetailController.java
-D:\AAAFight\初始框架-双碳管理系统\初始框架-双碳管理系统\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesProjectController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesProjectController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesProductModelDetailController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesEquipmentController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesFactoryModelDetailController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesProductModelController.java
+E:\A\carbon\neu-carbon-mes\src\main\java\com\neu\carbon\mes\controller\MesFactoryModelController.java

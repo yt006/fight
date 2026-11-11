@@ -1,0 +1,23 @@
+(2700,'智造双碳',0,8,'footprint',NULL,1,0,'M','0','0','','monitor','admin','2022-07-22 10:22:40','admin','2023-05-12 10:57:30','')
+
+(2754,'能耗数据采集',2757,1,'equipmentPowerReport','carbonReport/equipmentPowerReport/index',1,1,'C','0','0','carbonReport:equipmentPowerReport:list','chart','admin','2022-07-31 10:31:09','admin','2022-07-31 10:44:53','VIEW菜单')
+
+(2755,'VIEW查询',2754,1,'#','',1,0,'F','0','0','carbonReport:equipmentPowerReport:query','#','admin','2022-07-31 10:31:09','',NULL,'')
+
+(2756,'VIEW导出',2754,5,'#','',1,0,'F','0','0','carbonReport:equipmentPowerReport:export','#','admin','2022-07-31 10:31:09','',NULL,'')
+
+(2757,'双碳管理',2700,3,'monitor',NULL,1,0,'M','0','0','','monitor','admin','2022-07-31 10:41:33','admin','2023-05-12 10:58:29','')
+
+(2503,'设备信息',2232,2,'equipmentInfo','baseInfo/equipmentInfo/index',1,0,'C','0','0','baseInfo:equipmentInfo:list','druid','admin','2022-07-07 18:22:41','admin','2022-07-07 18:26:31','设备信息菜单')
+
+(2504,'设备信息查询',2503,1,'#','',1,0,'F','0','0','baseInfo:equipmentInfo:query','#','admin','2022-07-07 18:22:41','',NULL,'')
+
+(2505,'设备信息新增',2503,2,'#','',1,0,'F','0','0','baseInfo:equipmentInfo:add','#','admin','2022-07-07 18:22:41','',NULL,'')
+
+(2506,'设备信息修改',2503,3,'#','',1,0,'F','0','0','baseInfo:equipmentInfo:edit','#','admin','2022-07-07 18:22:41','',NULL,'')
+
+(2507,'设备信息删除',2503,4,'#','',1,0,'F','0','0','baseInfo:equipmentInfo:remove','#','admin','2022-07-07 18:22:41','',NULL,'')
+
+(2508,'设备信息导出',2503,5,'#','',1,0,'F','0','0','baseInfo:equipmentInfo:export','#','admin','2022-07-07 18:22:41','',NULL,'')
+
+(2232,'制造执行MES',0,7,'product',NULL,1,0,'M','0','0','','time','admin','2022-06-23 16:00:37','admin','2023-05-11 10:11:56','')

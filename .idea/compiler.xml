@@ -19,17 +19,9 @@
         <module name="neu-framework" />
         <module name="neu-system" />
         <module name="neu-carbon-report" />
+        <module name="neu-common" />
         <module name="neu-carbon-mapper" />
         <module name="neu-carbon-service" />
-      </profile>
-      <profile name="Annotation profile for carbon" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$PROJECT_DIR$/../../../../develop/Maven/maven-mvnd-1.0.5-windows-amd64/mvn/mvn_repo/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-        </processorPath>
-        <module name="neu-common" />
       </profile>
     </annotationProcessing>
   </component>
