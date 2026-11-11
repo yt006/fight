@@ -7,7 +7,7 @@ import com.neu.carbon.footprint.domain.CfElectricCheckpoint;
  * 能效检测点Mapper接口
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-11
  */
 public interface CfElectricCheckpointMapper 
 {

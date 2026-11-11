@@ -12,7 +12,7 @@ import io.swagger.annotations.ApiModelProperty;
  * 能效检测点对象 cf_electric_checkpoint
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-11
  */
 @ApiModel("能效检测点")
 public class CfElectricCheckpoint extends BaseEntity
@@ -21,16 +21,17 @@ public class CfElectricCheckpoint extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
-    /** 监测点名称 */
-    @ApiModelProperty("监测点名称")
-    @Excel(name = "监测点名称")
+    /** 检测点名称 */
+    @ApiModelProperty("检测点名称")
+    @Excel(name = "检测点名称")
     private String name;
 
-    /** 地址 */
-    @ApiModelProperty("地址")
-    @Excel(name = "地址")
+    /** 检测点地址 */
+    @ApiModelProperty("检测点地址")
+    @Excel(name = "检测点地址")
     private String address;
 
     /** 实时功率 */
@@ -43,9 +44,9 @@ public class CfElectricCheckpoint extends BaseEntity
     @Excel(name = "实时电压")
     private Long rtVoltage;
 
-    /** 状态 0未过载 1已过载 */
-    @ApiModelProperty("状态 0未过载 1已过载")
-    @Excel(name = "状态 0未过载 1已过载")
+    /** 状态  */
+    @ApiModelProperty("状态 ")
+    @Excel(name = "状态 ")
     private String status;
 
     public void setId(Long id) 
@@ -113,6 +114,8 @@ public class CfElectricCheckpoint extends BaseEntity
             .append("rtVoltage", getRtVoltage())
             .append("status", getStatus())
             .append("remark", getRemark())
+            .append("createBy", getCreateBy())
+            .append("createTime", getCreateTime())
             .toString();
     }
 }

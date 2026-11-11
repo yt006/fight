@@ -28,7 +28,7 @@ import com.neu.common.core.page.TableDataInfo;
  * 能效检测点Controller
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-11
  */
 @Api(tags = {"能效检测点"})
 @RestController

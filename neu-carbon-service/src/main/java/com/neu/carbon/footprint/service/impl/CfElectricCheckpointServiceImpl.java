@@ -1,6 +1,7 @@
 package com.neu.carbon.footprint.service.impl;
 
 import java.util.List;
+import com.neu.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.neu.carbon.footprint.mapper.CfElectricCheckpointMapper;
@@ -11,7 +12,7 @@ import com.neu.carbon.footprint.service.ICfElectricCheckpointService;
  * 能效检测点Service业务层处理
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-11
  */
 @Service
 public class CfElectricCheckpointServiceImpl implements ICfElectricCheckpointService 
@@ -52,6 +53,7 @@ public class CfElectricCheckpointServiceImpl implements ICfElectricCheckpointSer
     @Override
     public int insertCfElectricCheckpoint(CfElectricCheckpoint cfElectricCheckpoint)
     {
+        cfElectricCheckpoint.setCreateTime(DateUtils.getNowDate());
         return cfElectricCheckpointMapper.insertCfElectricCheckpoint(cfElectricCheckpoint);
     }
 
