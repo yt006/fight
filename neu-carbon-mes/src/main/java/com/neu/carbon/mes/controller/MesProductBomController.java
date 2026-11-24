@@ -1,34 +1,31 @@
 package com.neu.carbon.mes.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.mes.domain.MesProductBom;
+import com.neu.carbon.mes.domain.MesProductBomDetail;
+import com.neu.carbon.mes.service.IMesProductBomService;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.mes.domain.MesProductBom;
-import com.neu.carbon.mes.service.IMesProductBomService;
-import com.neu.common.utils.poi.ExcelUtil;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 产品BOM单Controller
  * 
  * @author neuedu
- * @date 2026-11-12
+ * @date 2026-11-23
  */
 @Api(tags = {"产品BOM单"})
 @RestController
@@ -37,6 +34,9 @@ public class MesProductBomController extends BaseController
 {
     @Autowired
     private IMesProductBomService mesProductBomService;
+    @Autowired
+    private IWmsMaterialInfoService wmsMaterialInfoService;
+
 
     /**
      * 查询产品BOM单列表
@@ -53,6 +53,15 @@ public class MesProductBomController extends BaseController
     {
         startPage();
         List<MesProductBom> list = mesProductBomService.selectMesProductBomList(mesProductBom);
+        for (MesProductBom b:list){
+            WmsMaterialInfo model = wmsMaterialInfoService.selectWmsMaterialInfoById(b.getProductId());
+            if (null != model){
+                b.setProductName(model.getName());
+                b.setProductModel(model.getModel());
+                b.setProductSpecification(model.getSpecification());
+                b.setProductUnit(model.getUnit());
+            }
+        }
         return getDataTable(list);
     }
 
@@ -86,7 +95,27 @@ public class MesProductBomController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(mesProductBomService.selectMesProductBomById(id));
+        MesProductBom b = mesProductBomService.selectMesProductBomById(id);
+        WmsMaterialInfo model = wmsMaterialInfoService.selectWmsMaterialInfoById(b.getProductId());
+        if (null != model){
+            b.setProductName(model.getName());
+            b.setProductModel(model.getModel());
+            b.setProductSpecification(model.getSpecification());
+            b.setProductUnit(model.getUnit());
+        }
+        List<MesProductBomDetail> detailList = b.getMesProductBomDetailList();  //从已经查出来的主表对象里，把它自带的明细列表取出来
+        if (null != detailList){
+            detailList.forEach(detail->{
+                WmsMaterialInfo m = wmsMaterialInfoService.selectWmsMaterialInfoById(detail.getMaterialId());
+                if (null != m){
+                    detail.setMaterialName(m.getName());
+                    detail.setMaterialModel(m.getModel());
+                    detail.setMaterialSpecification(m.getSpecification());
+                    detail.setMaterialUnit(m.getUnit());
+                }
+            });
+        }
+        return AjaxResult.success(b);
     }
 
     /**
@@ -134,6 +163,7 @@ public class MesProductBomController extends BaseController
 	@DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids)
     {
+
         return toAjax(mesProductBomService.deleteMesProductBomByIds(ids));
     }
 }

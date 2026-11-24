@@ -9,14 +9,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="materialId"    column="material_id"    />
         <result property="modelName"    column="model_name"    />
         <result property="remark"    column="remark"    />
-        <result property="productName"    column="product_name"    />
-        <result property="productModel"    column="product_model"    />
-        <result property="productSpecification"    column="product_specification"    />
-        <result property="productUnit"    column="product_unit"    />
     </resultMap>
 
     <resultMap id="MesProductModelMesProductModelDetailResult" type="MesProductModel" extends="MesProductModelResult">
-        <collection property="mesProductModelDetailList" notNullColumn="detail_id" javaType="java.util.List" resultMap="MesProductModelDetailJoinResult" />
+        <collection property="mesProductModelDetailList" notNullColumn="id" javaType="java.util.List" resultMap="MesProductModelDetailResult" />
     </resultMap>
 
     <resultMap type="MesProductModelDetail" id="MesProductModelDetailResult">
@@ -26,40 +22,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="detailRemark"    column="detail_remark"    />
     </resultMap>
 
-    <resultMap type="MesProductModelDetail" id="MesProductModelDetailJoinResult">
-        <result property="id"    column="detail_id"    />
-        <result property="productModelId"    column="detail_product_model_id"    />
-        <result property="materialId"    column="detail_material_id"    />
-        <result property="detailRemark"    column="detail_remark"    />
-        <result property="materialName"    column="detail_material_name"    />
-        <result property="materialModel"    column="detail_material_model"    />
-        <result property="materialSpecification"    column="detail_material_specification"    />
-        <result property="materialUnit"    column="detail_material_unit"    />
-    </resultMap>
-
     <sql id="selectMesProductModelVo">
-        select m.id, m.material_id, m.model_name, m.remark,
-            mi.name as product_name, mi.model as product_model, mi.specification as product_specification, mi.unit as product_unit
-        from mes_product_model m
-        left join wms_material_info mi on mi.id = m.material_id
+        select id, material_id, model_name, remark from mes_product_model
     </sql>
 
     <select id="selectMesProductModelList" parameterType="MesProductModel" resultMap="MesProductModelResult">
         <include refid="selectMesProductModelVo"/>
         <where>  
-            <if test="modelName != null  and modelName != ''"> and m.model_name like concat('%', #{modelName}, '%')</if>
+            <if test="modelName != null  and modelName != ''"> and model_name like concat('%', #{modelName}, '%')</if>
         </where>
     </select>
     
     <select id="selectMesProductModelById" parameterType="Long" resultMap="MesProductModelMesProductModelDetailResult">
         select a.id, a.material_id, a.model_name, a.remark,
-            mi.name as product_name, mi.model as product_model, mi.specification as product_specification, mi.unit as product_unit,
-            b.id as detail_id, b.product_model_id as detail_product_model_id, b.material_id as detail_material_id, b.detail_remark,
-            mi2.name as detail_material_name, mi2.model as detail_material_model, mi2.specification as detail_material_specification, mi2.unit as detail_material_unit
+            b.id, b.product_model_id, b.material_id, b.detail_remark
         from mes_product_model a
-        left join wms_material_info mi on mi.id = a.material_id
         left join mes_product_model_detail b on b.product_model_id = a.id
-        left join wms_material_info mi2 on mi2.id = b.material_id
         where a.id = #{id}
     </select>
         

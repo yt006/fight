@@ -61,6 +61,8 @@ public class MesProductSchedule extends BaseEntity
     @Excel(name = "项目")
     private Long projectId;
 
+    
+
     /** 待产数量 */
     @ApiModelProperty("待产数量")
     @Excel(name = "待产数量")

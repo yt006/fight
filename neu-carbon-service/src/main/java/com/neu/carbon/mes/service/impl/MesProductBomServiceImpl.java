@@ -16,7 +16,7 @@ import com.neu.carbon.mes.service.IMesProductBomService;
  * 产品BOM单Service业务层处理
  * 
  * @author neuedu
- * @date 2026-11-12
+ * @date 2026-11-23
  */
 @Service
 public class MesProductBomServiceImpl implements IMesProductBomService 

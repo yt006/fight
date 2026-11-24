@@ -28,7 +28,7 @@ import com.neu.common.core.page.TableDataInfo;
  * 设备信息Controller
  * 
  * @author neuedu
- * @date 2026-11-10
+ * @date 2026-11-23
  */
 @Api(tags = {"设备信息"})
 @RestController

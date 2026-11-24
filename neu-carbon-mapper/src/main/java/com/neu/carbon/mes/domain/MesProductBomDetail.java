@@ -9,7 +9,7 @@ import com.neu.common.core.domain.BaseEntity;
  * BOM单明细对象 mes_product_bom_detail
  * 
  * @author neuedu
- * @date 2026-11-12
+ * @date 2026-11-23
  */
 public class MesProductBomDetail extends BaseEntity
 {
@@ -19,29 +19,21 @@ public class MesProductBomDetail extends BaseEntity
     private Long id;
 
     /** bom单id */
+    @Excel(name = "bom单id")
     private Long bomId;
 
-    /** 物料 */
+    /** 物料id */
     @Excel(name = "物料")
     private Long materialId;
 
     /** 用量 */
     @Excel(name = "用量")
-    private Double usage;
+    private Long usage;
 
-    /** 物料名称*/
     private String materialName;
-
-    /** 物料型号*/
     private String materialModel;
-
-    /** 物料规格*/
     private String materialSpecification;
-
-    /** 物料单位*/
     private String materialUnit;
-
-
 
     public void setId(Long id) 
     {
@@ -70,14 +62,9 @@ public class MesProductBomDetail extends BaseEntity
     {
         return materialId;
     }
-    public void setUsage(Double usage) 
+    public void setUsage(Long usage) 
     {
         this.usage = usage;
-    }
-
-    public Double getUsage() 
-    {
-        return usage;
     }
 
     public String getMaterialName() {
@@ -110,6 +97,11 @@ public class MesProductBomDetail extends BaseEntity
 
     public void setMaterialUnit(String materialUnit) {
         this.materialUnit = materialUnit;
+    }
+
+    public Long getUsage()
+    {
+        return usage;
     }
 
     @Override

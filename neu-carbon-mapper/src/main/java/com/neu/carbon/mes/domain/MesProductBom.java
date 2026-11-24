@@ -13,7 +13,7 @@ import java.util.List;
  * 产品BOM单对象 mes_product_bom
  * 
  * @author neuedu
- * @date 2026-11-12
+ * @date 2026-11-23
  */
 @ApiModel("产品BOM单")
 public class MesProductBom extends BaseEntity
@@ -30,28 +30,17 @@ public class MesProductBom extends BaseEntity
     @Excel(name = "名称")
     private String name;
 
-    /** 产品 */
-    @ApiModelProperty("产品")
+    /** 产品id */
+    @ApiModelProperty("产品id")
     private Long productId;
 
     /** 描述 */
     @ApiModelProperty("描述")
     private String description;
 
-    /** 产品名称 */
-    @ApiModelProperty("产品名称")
     private String productName;
-
-    /** 产品型号 */
-    @ApiModelProperty("产品型号")
     private String productModel;
-
-    /** 产品规格 */
-    @ApiModelProperty("产品规格")
     private String productSpecification;
-
-    /** 产品单位*/
-    @ApiModelProperty("产品型号")
     private String productUnit;
 
     /** BOM单明细信息 */
@@ -90,11 +79,6 @@ public class MesProductBom extends BaseEntity
         this.description = description;
     }
 
-    public String getDescription() 
-    {
-        return description;
-    }
-
     public String getProductName() {
         return productName;
     }
@@ -125,6 +109,11 @@ public class MesProductBom extends BaseEntity
 
     public void setProductUnit(String productUnit) {
         this.productUnit = productUnit;
+    }
+
+    public String getDescription()
+    {
+        return description;
     }
 
     public List<MesProductBomDetail> getMesProductBomDetailList()

@@ -7,7 +7,7 @@ import com.neu.carbon.mes.domain.MesProductModel;
  * 产品建模Service接口
  * 
  * @author neuedu
- * @date 2026-11-11
+ * @date 2026-11-23
  */
 public interface IMesProductModelService 
 {

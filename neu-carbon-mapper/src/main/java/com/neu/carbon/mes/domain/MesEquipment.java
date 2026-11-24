@@ -14,7 +14,7 @@ import io.swagger.annotations.ApiModelProperty;
  * 设备信息对象 mes_equipment
  * 
  * @author neuedu
- * @date 2026-11-10
+ * @date 2026-11-23
  */
 @ApiModel("设备信息")
 public class MesEquipment extends BaseEntity
@@ -57,9 +57,9 @@ public class MesEquipment extends BaseEntity
     @Excel(name = "制造商")
     private String manufacturer;
 
-    /** 设备状态：0空闲1使用中2故障 */
-    @ApiModelProperty("设备状态：0空闲1使用中2故障")
-    @Excel(name = "设备状态：0空闲1使用中2故障")
+    /** 设备状态 */
+    @ApiModelProperty("设备状态")
+    @Excel(name = "设备状态")
     private String status;
 
     public void setId(Long id) 

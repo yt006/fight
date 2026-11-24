@@ -1,34 +1,31 @@
 package com.neu.carbon.mes.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.mes.domain.MesProductModel;
+import com.neu.carbon.mes.domain.MesProductModelDetail;
+import com.neu.carbon.mes.service.IMesProductModelService;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.mes.domain.MesProductModel;
-import com.neu.carbon.mes.service.IMesProductModelService;
-import com.neu.common.utils.poi.ExcelUtil;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 产品建模Controller
  * 
  * @author neuedu
- * @date 2026-11-11
+ * @date 2026-11-23
  */
 @Api(tags = {"产品建模"})
 @RestController
@@ -37,7 +34,8 @@ public class MesProductModelController extends BaseController
 {
     @Autowired
     private IMesProductModelService mesProductModelService;
-
+    @Autowired
+    private IWmsMaterialInfoService wmsMaterialInfoService;
     /**
      * 查询产品建模列表
      */
@@ -52,7 +50,20 @@ public class MesProductModelController extends BaseController
     public TableDataInfo list(MesProductModel mesProductModel)
     {
         startPage();
+        //查物料表
+
         List<MesProductModel> list = mesProductModelService.selectMesProductModelList(mesProductModel);
+
+        for (MesProductModel m:list){
+            WmsMaterialInfo project = wmsMaterialInfoService.selectWmsMaterialInfoById(m.getMaterialId());
+            if (null!=project) {
+                m.setProductName(project.getName());
+                m.setProductModel(project.getModel());
+                m.setProductSpecification(project.getSpecification());
+                m.setProductUnit(project.getUnit());
+            }
+        }
+
         return getDataTable(list);
     }
 
@@ -86,7 +97,33 @@ public class MesProductModelController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(mesProductModelService.selectMesProductModelById(id));
+        //查出主表记录
+
+        MesProductModel model = mesProductModelService.selectMesProductModelById(id);
+        //回填主表产品
+        WmsMaterialInfo project = wmsMaterialInfoService.selectWmsMaterialInfoById(model.getMaterialId());
+
+        if (null!=project) {
+            model.setProductName(project.getName());
+            model.setProductModel(project.getModel());
+            model.setProductSpecification(project.getSpecification());
+            model.setProductUnit(project.getUnit());
+        }
+        //回填明细物料
+        List<MesProductModelDetail> detailList = model.getMesProductModelDetailList();
+        if (null!=detailList){
+            detailList.forEach(mesProductModelDetail -> {
+
+                WmsMaterialInfo material = wmsMaterialInfoService.selectWmsMaterialInfoById(mesProductModelDetail.getMaterialId());
+                if(null!=material) {
+                    mesProductModelDetail.setMaterialName(material.getName());
+                    mesProductModelDetail.setMaterialModel(material.getModel());
+                    mesProductModelDetail.setMaterialSpecification(material.getSpecification());
+                    mesProductModelDetail.setMaterialUnit(material.getUnit());
+                }
+            });
+        }
+        return AjaxResult.success(model);
     }
 
     /**

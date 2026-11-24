@@ -8,7 +8,7 @@ import com.neu.carbon.mes.domain.MesProductBomDetail;
  * 产品BOM单Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-12
+ * @date 2026-11-23
  */
 public interface MesProductBomMapper 
 {

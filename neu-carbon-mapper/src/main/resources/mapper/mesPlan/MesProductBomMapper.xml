@@ -13,10 +13,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="createTime"    column="create_time"    />
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
-        <result property="productName"  column="product_Name"   />
-        <result property="productModel" column="product_Model"  />
-        <result property="productSpecification" column="Product_Specification"  />
-        <result property="productUnit" column="product_Unit"    />
     </resultMap>
 
     <resultMap id="MesProductBomMesProductBomDetailResult" type="MesProductBom" extends="MesProductBomResult">
@@ -29,17 +25,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="materialId"    column="material_id"    />
         <result property="usage"    column="usage"    />
         <result property="remark"    column="remark"    />
-        <result property="materialName"    column="material_Name"    />
-        <result property="materialModel"    column="material_Model"    />
-        <result property="materialSpecification"    column="material_Specification"    />
-        <result property="materialUnit"    column="material_Unit"    />
     </resultMap>
 
     <sql id="selectMesProductBomVo">
-        select a.id, a.name, a.product_id, a.description, a.create_by, a.create_time, a.update_by, a.update_time,
-            mi.name as product_name,mi.model as product_model,mi.specification as product_specification,mi.unit as product_unit
-        from mes_product_bom a
-        left join wms_material_info mi on mi.id = a.product_id
+        select id, name, product_id, description, create_by, create_time, update_by, update_time from mes_product_bom
     </sql>
 
     <select id="selectMesProductBomList" parameterType="MesProductBom" resultMap="MesProductBomResult">
@@ -51,14 +40,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <select id="selectMesProductBomById" parameterType="Long" resultMap="MesProductBomMesProductBomDetailResult">
         select a.id, a.name, a.product_id, a.description, a.create_by, a.create_time, a.update_by, a.update_time,
-               mi.name as product_name,mi.model as product_model,mi.specification as product_specification,mi.unit as product_unit,
-            b.id, b.bom_id, b.material_id, b.usage, b.remark,
-            m.name as material_name,m.model as material_model,m.specification as material_specification, m.unit as material_unit
+            b.id, b.bom_id, b.material_id, b.usage, b.remark
         from mes_product_bom a
---
-        left join wms_material_info mi on mi.id = a.product_id
         left join mes_product_bom_detail b on b.bom_id = a.id
-        left join wms_material_info m on m.id = b.material_id
         where a.id = #{id}
     </select>
         
@@ -121,7 +105,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <insert id="batchMesProductBomDetail">
-        insert into mes_product_bom_detail(  bom_id, material_id, usage, remark) values
+        insert into mes_product_bom_detail(  bom_id, material_id, `usage`, remark) values
         <foreach item="item" index="index" collection="list" separator=",">
             (  #{item.bomId}, #{item.materialId}, #{item.usage}, #{item.remark})
         </foreach>

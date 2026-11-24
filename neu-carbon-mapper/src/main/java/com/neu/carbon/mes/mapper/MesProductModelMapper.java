@@ -8,7 +8,7 @@ import com.neu.carbon.mes.domain.MesProductModelDetail;
  * 产品建模Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-11
+ * @date 2026-11-23
  */
 public interface MesProductModelMapper 
 {
@@ -61,26 +61,27 @@ public interface MesProductModelMapper
     public int deleteMesProductModelByIds(Long[] ids);
 
     /**
-     * 批量新增产品模型明细
-     * 
-     * @param mesProductModelDetailList 产品模型明细集合
-     * @return 结果
-     */
-    public int batchMesProductModelDetail(List<MesProductModelDetail> mesProductModelDetailList);
-
-    /**
-     * 通过产品模型编号批量删除产品模型明细
+     * 批量删除产品模型明细
      * 
      * @param ids 需要删除的数据ID
      * @return 结果
      */
     public int deleteMesProductModelDetailByProductModelIds(Long[] ids);
-
+    
     /**
-     * 通过产品模型编号删除产品模型明细
+     * 批量新增产品模型明细
      * 
-     * @param productModelId 产品模型编号
+     * @param mesProductModelDetailList 产品模型明细列表
      * @return 结果
      */
-    public int deleteMesProductModelDetailByProductModelId(Long productModelId);
+    public int batchMesProductModelDetail(List<MesProductModelDetail> mesProductModelDetailList);
+    
+
+    /**
+     * 通过产品建模ID删除产品模型明细信息
+     * 
+     * @param id 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteMesProductModelDetailByProductModelId(Long id);
 }

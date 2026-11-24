@@ -12,7 +12,7 @@ import com.neu.carbon.mes.service.IMesEquipmentService;
  * 设备信息Service业务层处理
  * 
  * @author neuedu
- * @date 2026-11-10
+ * @date 2026-11-23
  */
 @Service
 public class MesEquipmentServiceImpl implements IMesEquipmentService 

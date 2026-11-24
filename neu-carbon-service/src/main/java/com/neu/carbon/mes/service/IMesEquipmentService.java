@@ -7,7 +7,7 @@ import com.neu.carbon.mes.domain.MesEquipment;
  * 设备信息Service接口
  * 
  * @author neuedu
- * @date 2026-11-10
+ * @date 2026-11-23
  */
 public interface IMesEquipmentService 
 {

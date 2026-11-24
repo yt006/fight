@@ -1,22 +1,21 @@
 package com.neu.carbon.mes.service.impl;
 
-import com.neu.carbon.mes.domain.MesProductModel;
-import com.neu.carbon.mes.domain.MesProductModelDetail;
-import com.neu.carbon.mes.mapper.MesProductModelMapper;
-import com.neu.carbon.mes.service.IMesProductModelService;
-import com.neu.common.utils.StringUtils;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
-import java.util.List;
+import com.neu.common.utils.StringUtils;
+import org.springframework.transaction.annotation.Transactional;
+import com.neu.carbon.mes.domain.MesProductModelDetail;
+import com.neu.carbon.mes.mapper.MesProductModelMapper;
+import com.neu.carbon.mes.domain.MesProductModel;
+import com.neu.carbon.mes.service.IMesProductModelService;
 
 /**
  * 产品建模Service业务层处理
  * 
  * @author neuedu
- * @date 2026-11-11
+ * @date 2026-11-23
  */
 @Service
 public class MesProductModelServiceImpl implements IMesProductModelService 

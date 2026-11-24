@@ -9,7 +9,7 @@ import com.neu.common.core.domain.BaseEntity;
  * 产品模型明细对象 mes_product_model_detail
  * 
  * @author neuedu
- * @date 2026-11-11
+ * @date 2026-11-23
  */
 public class MesProductModelDetail extends BaseEntity
 {
@@ -22,25 +22,61 @@ public class MesProductModelDetail extends BaseEntity
     @Excel(name = "产品模型编号")
     private Long productModelId;
 
-    /** 物料 */
+    /** 物料档案编号 */
+    @Excel(name = "物料档案编号")
     private Long materialId;
 
     /** 备注 */
+    @Excel(name = "备注")
     private String detailRemark;
 
-    /** 物料名称（关联物料档案，仅用于页面回显） */
+    private String materialCode;
     private String materialName;
-
-    /** 型号（关联物料档案，仅用于页面回显） */
     private String materialModel;
-
-    /** 规格（关联物料档案，仅用于页面回显） */
     private String materialSpecification;
-
-    /** 单位（关联物料档案，仅用于页面回显） */
     private String materialUnit;
 
-    public void setId(Long id) 
+    public String getMaterialCode() {
+        return materialCode;
+    }
+
+    public void setMaterialCode(String materialCode) {
+        this.materialCode = materialCode;
+    }
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialModel() {
+        return materialModel;
+    }
+
+    public void setMaterialModel(String materialModel) {
+        this.materialModel = materialModel;
+    }
+
+    public String getMaterialSpecification() {
+        return materialSpecification;
+    }
+
+    public void setMaterialSpecification(String materialSpecification) {
+        this.materialSpecification = materialSpecification;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -77,46 +113,6 @@ public class MesProductModelDetail extends BaseEntity
         return detailRemark;
     }
 
-    public String getMaterialName()
-    {
-        return materialName;
-    }
-
-    public void setMaterialName(String materialName)
-    {
-        this.materialName = materialName;
-    }
-
-    public String getMaterialModel()
-    {
-        return materialModel;
-    }
-
-    public void setMaterialModel(String materialModel)
-    {
-        this.materialModel = materialModel;
-    }
-
-    public String getMaterialSpecification()
-    {
-        return materialSpecification;
-    }
-
-    public void setMaterialSpecification(String materialSpecification)
-    {
-        this.materialSpecification = materialSpecification;
-    }
-
-    public String getMaterialUnit()
-    {
-        return materialUnit;
-    }
-
-    public void setMaterialUnit(String materialUnit)
-    {
-        this.materialUnit = materialUnit;
-    }
-
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -124,10 +120,6 @@ public class MesProductModelDetail extends BaseEntity
             .append("productModelId", getProductModelId())
             .append("materialId", getMaterialId())
             .append("detailRemark", getDetailRemark())
-            .append("materialName", getMaterialName())
-            .append("materialModel", getMaterialModel())
-            .append("materialSpecification", getMaterialSpecification())
-            .append("materialUnit", getMaterialUnit())
             .toString();
     }
 }
