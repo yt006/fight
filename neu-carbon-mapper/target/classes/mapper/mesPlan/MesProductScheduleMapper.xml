@@ -80,10 +80,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </select>
     
     <select id="selectMesProductScheduleById" parameterType="Long" resultMap="MesProductScheduleMesProductScheduleMaterialResult">
-        select a.id, a.plan_id, a.order_id, a.material_id, a.bom_id, a.product_line_id, a.process_id, a.project_id, a.require_quantity, a.product_quantity, a.product_date, a.delivery_date, a.remark, a.status, a.receive_status, a.serial_no,
+        select a.id, a.plan_id, a.order_id, a.material_id, a.bom_id, a.product_line_id, a.process_id, a.project_id, a.require_quantity, a.product_quantity, a.product_date, a.delivery_date, a.remark, a.status, a.receive_status, a.serial_no,pp.serial_no as plan_serial_no,
             b.id, b.schedule_id, b.material_id, b.require_quantity, b.usage_quantity, b.left_quantity, b.remark
         from mes_product_schedule a
         left join mes_product_schedule_material b on b.schedule_id = a.id
+        left join mes_product_plan pp on pp.id = a.plan_id
         where a.id = #{id}
     </select>
         
