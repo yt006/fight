@@ -3,7 +3,11 @@ package com.neu.carbon.mes.controller;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.neu.carbon.mes.domain.MesProductFinish;
+import com.neu.carbon.mes.domain.MesProductJob;
 import com.neu.carbon.mes.service.IMesProductFinishService;
+import com.neu.carbon.mes.service.IMesProductJobService;
+import com.neu.carbon.scm.domain.MesProductPlan;
+import com.neu.carbon.scm.service.IMesProductPlanService;
 import com.neu.carbon.wms.domain.WmsMaterialInfo;
 import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
@@ -35,7 +39,10 @@ public class MesProductFinishController extends BaseController
     private IMesProductFinishService mesProductFinishService;
     @Autowired
     private IWmsMaterialInfoService wmsMaterialInfoService;
-
+    @Autowired
+    private IMesProductJobService mesProductJobService;
+    @Autowired
+    private IMesProductPlanService mesProductPlanService;
     /**
      * 查询生产完工单列表
      */
@@ -59,7 +66,14 @@ public class MesProductFinishController extends BaseController
                 m.setProductSpecification(material.getSpecification());
                 m.setProductUnit(material.getUnit());
             }
-
+            MesProductJob job = mesProductJobService.selectMesProductJobById(m.getJobId());
+            if (job!=null) {
+                m.setJobName(job.getName());
+            }
+            MesProductPlan plan = mesProductPlanService.selectMesProductPlanById(m.getPlanId());
+            if (plan!=null) {
+                m.setPlanSerialNo(plan.getSerialNo());
+            }
         }
         return getDataTable(list);
     }
@@ -102,7 +116,14 @@ public class MesProductFinishController extends BaseController
             finish.setProductSpecification(material.getSpecification());
             finish.setProductUnit(material.getUnit());
         }
-
+        MesProductJob job = mesProductJobService.selectMesProductJobById(finish.getJobId());
+        if (job!=null) {
+            finish.setJobName(job.getName());
+        }
+        MesProductPlan plan = mesProductPlanService.selectMesProductPlanById(finish.getPlanId());
+        if (plan!=null) {
+            finish.setPlanSerialNo(plan.getSerialNo());
+        }
         return AjaxResult.success(finish);
     }
 
