@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neu.carbon.mes.mapper.MesProductFinishMapper">
+    
+    <resultMap type="MesProductFinish" id="MesProductFinishResult">
+        <result property="id"    column="id"    />
+        <result property="serialNo"    column="serial_no"    />
+        <result property="planId"    column="plan_id"    />
+        <result property="scheduleId"    column="schedule_id"    />
+        <result property="jobId"    column="job_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="finishDate"    column="finish_date"    />
+        <result property="finishQuantity"    column="finish_quantity"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectMesProductFinishVo">
+        select id, serial_no, plan_id, schedule_id, job_id, material_id, finish_date, finish_quantity, batch_no, status, remark from mes_product_finish
+    </sql>
+
+    <select id="selectMesProductFinishList" parameterType="MesProductFinish" resultMap="MesProductFinishResult">
+        <include refid="selectMesProductFinishVo"/>
+        <where>  
+            <if test="planId != null "> and plan_id = #{planId}</if>
+            <if test="jobId != null "> and job_id = #{jobId}</if>
+            <if test="materialId != null "> and material_id = #{materialId}</if>
+            <if test="params.beginFinishDate != null and params.beginFinishDate != '' and params.endFinishDate != null and params.endFinishDate != ''"> and finish_date between #{params.beginFinishDate} and #{params.endFinishDate}</if>
+            <if test="batchNo != null  and batchNo != ''"> and batch_no like concat('%', #{batchNo}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectMesProductFinishById" parameterType="Long" resultMap="MesProductFinishResult">
+        <include refid="selectMesProductFinishVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMesProductFinish" parameterType="MesProductFinish" useGeneratedKeys="true" keyProperty="id">
+        insert into mes_product_finish
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="serialNo != null">serial_no,</if>
+            <if test="planId != null">plan_id,</if>
+            <if test="scheduleId != null">schedule_id,</if>
+            <if test="jobId != null">job_id,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="finishDate != null">finish_date,</if>
+            <if test="finishQuantity != null">finish_quantity,</if>
+            <if test="batchNo != null">batch_no,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="planId != null">#{planId},</if>
+            <if test="scheduleId != null">#{scheduleId},</if>
+            <if test="jobId != null">#{jobId},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="finishDate != null">#{finishDate},</if>
+            <if test="finishQuantity != null">#{finishQuantity},</if>
+            <if test="batchNo != null">#{batchNo},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMesProductFinish" parameterType="MesProductFinish">
+        update mes_product_finish
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">serial_no = #{serialNo},</if>
+            <if test="planId != null">plan_id = #{planId},</if>
+            <if test="scheduleId != null">schedule_id = #{scheduleId},</if>
+            <if test="jobId != null">job_id = #{jobId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="finishDate != null">finish_date = #{finishDate},</if>
+            <if test="finishQuantity != null">finish_quantity = #{finishQuantity},</if>
+            <if test="batchNo != null">batch_no = #{batchNo},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMesProductFinishById" parameterType="Long">
+        delete from mes_product_finish where id = #{id}
+    </delete>
+
+    <delete id="deleteMesProductFinishByIds" parameterType="String">
+        delete from mes_product_finish where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
