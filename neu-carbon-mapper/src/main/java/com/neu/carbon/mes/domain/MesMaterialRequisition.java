@@ -109,7 +109,7 @@ public class MesMaterialRequisition extends BaseEntity
         this.id = id;
     }
 
-    public Long getId() 
+    public Long getId()
     {
         return id;
     }

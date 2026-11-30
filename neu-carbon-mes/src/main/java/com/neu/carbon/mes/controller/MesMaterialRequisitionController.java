@@ -7,6 +7,8 @@ import com.neu.carbon.mes.domain.MesMaterialRequisitionDetail;
 import com.neu.carbon.mes.domain.MesProductSchedule;
 import com.neu.carbon.mes.service.IMesMaterialRequisitionService;
 import com.neu.carbon.mes.service.IMesProductScheduleService;
+import com.neu.carbon.scm.domain.MesProductPlan;
+import com.neu.carbon.scm.service.IMesProductPlanService;
 import com.neu.carbon.wms.domain.WmsMaterialInfo;
 import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
@@ -40,6 +42,8 @@ public class MesMaterialRequisitionController extends BaseController
     private IMesProductScheduleService mesProductScheduleService;
     @Autowired
     private IWmsMaterialInfoService wmsMaterialInfoService;
+    @Autowired
+    private IMesProductPlanService mesProductPlanService;
 
     /**
      * 查询领料单列表
@@ -70,9 +74,11 @@ public class MesMaterialRequisitionController extends BaseController
             MesProductSchedule schedule = mesProductScheduleService.selectMesProductScheduleById(m.getScheduleId());
             if (schedule!=null){
                 m.setProductSchedule(schedule.getSerialNo());
-                m.setProductPlan(schedule.getPlanSerialNo());
             }
-
+            MesProductPlan plan = mesProductPlanService.selectMesProductPlanById(m.getPlanId());
+            if (plan!=null){
+                m.setProductPlan(plan.getSerialNo());
+            }
         }
         return getDataTable(list);
     }
@@ -120,6 +126,8 @@ public class MesMaterialRequisitionController extends BaseController
         MesProductSchedule schedule = mesProductScheduleService.selectMesProductScheduleById(requisition.getScheduleId());
         if (schedule!=null){
             requisition.setProductSchedule(schedule.getSerialNo());
+            requisition.setProductNum(schedule.getRequireQuantity());
+            requisition.setProductDate(schedule.getProductDate());
         }
         //从主表对象取出明细集合
         List<MesMaterialRequisitionDetail> detailLists = requisition.getMesMaterialRequisitionDetailList();
