@@ -115,4 +115,6 @@ public class MesCheckStandard extends BaseEntity
             .append("remark", getRemark())
             .toString();
     }
+
+
 }

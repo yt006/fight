@@ -157,4 +157,262 @@ public class MesProductCheck extends BaseEntity
     @ApiModelProperty("合格率")
     private Double qualifiedRate;
 
+    private String productName;
+    private String checkStandard;
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public Double getQualifiedRate() {
+        return qualifiedRate;
+    }
+
+    public void setQualifiedRate(Double qualifiedRate) {
+        this.qualifiedRate = qualifiedRate;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public String getMaterialSpecification() {
+        return materialSpecification;
+    }
+
+    public void setMaterialSpecification(String materialSpecification) {
+        this.materialSpecification = materialSpecification;
+    }
+
+    public String getMaterialModel() {
+        return materialModel;
+    }
+
+    public void setMaterialModel(String materialModel) {
+        this.materialModel = materialModel;
+    }
+
+    public String getMaterialCode() {
+        return materialCode;
+    }
+
+    public void setMaterialCode(String materialCode) {
+        this.materialCode = materialCode;
+    }
+
+    public Date getCheckDate() {
+        return checkDate;
+    }
+
+    public void setCheckDate(Date checkDate) {
+        this.checkDate = checkDate;
+    }
+
+    public String getCheckUser() {
+        return checkUser;
+    }
+
+    public void setCheckUser(String checkUser) {
+        this.checkUser = checkUser;
+    }
+
+    public String getCheckResult() {
+        return checkResult;
+    }
+
+    public void setCheckResult(String checkResult) {
+        this.checkResult = checkResult;
+    }
+
+    public Double getMinValue() {
+        return minValue;
+    }
+
+    public void setMinValue(Double minValue) {
+        this.minValue = minValue;
+    }
+
+    public Double getMaxValue() {
+        return maxValue;
+    }
+
+    public void setMaxValue(Double maxValue) {
+        this.maxValue = maxValue;
+    }
+
+    public Double getCheckValue() {
+        return checkValue;
+    }
+
+    public void setCheckValue(Double checkValue) {
+        this.checkValue = checkValue;
+    }
+
+    public Double getCheckQuantity() {
+        return checkQuantity;
+    }
+
+    public void setCheckQuantity(Double checkQuantity) {
+        this.checkQuantity = checkQuantity;
+    }
+
+    public Long getCheckStandardId() {
+        return checkStandardId;
+    }
+
+    public void setCheckStandardId(Long checkStandardId) {
+        this.checkStandardId = checkStandardId;
+    }
+
+    public Double getProductQuantity() {
+        return productQuantity;
+    }
+
+    public void setProductQuantity(Double productQuantity) {
+        this.productQuantity = productQuantity;
+    }
+
+    public String getCheckItemName() {
+        return checkItemName;
+    }
+
+    public void setCheckItemName(String checkItemName) {
+        this.checkItemName = checkItemName;
+    }
+
+    public Date getProductDate() {
+        return productDate;
+    }
+
+    public void setProductDate(Date productDate) {
+        this.productDate = productDate;
+    }
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialBatchNo() {
+        return materialBatchNo;
+    }
+
+    public void setMaterialBatchNo(String materialBatchNo) {
+        this.materialBatchNo = materialBatchNo;
+    }
+
+    public Long getMaterialId() {
+        return materialId;
+    }
+
+    public void setMaterialId(Long materialId) {
+        this.materialId = materialId;
+    }
+
+    public Long getProductJobId() {
+        return productJobId;
+    }
+
+    public void setProductJobId(Long productJobId) {
+        this.productJobId = productJobId;
+    }
+
+    public Long getProductLineId() {
+        return productLineId;
+    }
+
+    public void setProductLineId(Long productLineId) {
+        this.productLineId = productLineId;
+    }
+
+    public Long getProductScheduleId() {
+        return productScheduleId;
+    }
+
+    public void setProductScheduleId(Long productScheduleId) {
+        this.productScheduleId = productScheduleId;
+    }
+
+    public Long getProductPlanId() {
+        return productPlanId;
+    }
+
+    public void setProductPlanId(Long productPlanId) {
+        this.productPlanId = productPlanId;
+    }
+
+    public String getProductLineName() {
+        return productLineName;
+    }
+
+    public void setProductLineName(String productLineName) {
+        this.productLineName = productLineName;
+    }
+
+    public String getProductJobName() {
+        return productJobName;
+    }
+
+    public void setProductJobName(String productJobName) {
+        this.productJobName = productJobName;
+    }
+
+    public String getProductFinishNo() {
+        return productFinishNo;
+    }
+
+    public void setProductFinishNo(String productFinishNo) {
+        this.productFinishNo = productFinishNo;
+    }
+
+    public Long getProductFinishId() {
+        return productFinishId;
+    }
+
+    public void setProductFinishId(Long productFinishId) {
+        this.productFinishId = productFinishId;
+    }
+
+    public String getProductPlanNo() {
+        return productPlanNo;
+    }
+
+    public void setProductPlanNo(String productPlanNo) {
+        this.productPlanNo = productPlanNo;
+    }
+
+    public String getSerialNo() {
+        return serialNo;
+    }
+
+    public void setSerialNo(String serialNo) {
+        this.serialNo = serialNo;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCheckStandard() {
+        return checkStandard;
+    }
+
+    public void setCheckStandard(String checkStandard) {
+        this.checkStandard = checkStandard;
+    }
 }
