@@ -1,20 +1,20 @@
 package com.neu.carbon.scm.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
 
 /**
  * 供应商对象 scm_purchase_supplier
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-02
  */
 @ApiModel("供应商")
 public class ScmPurchaseSupplier extends BaseEntity
@@ -23,11 +23,11 @@ public class ScmPurchaseSupplier extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 供应商编号 */
     @ApiModelProperty("供应商编号")
-    @Excel(name = "供应商编号")
     private String supplierNo;
 
     /** 供应商名称 */
@@ -40,29 +40,25 @@ public class ScmPurchaseSupplier extends BaseEntity
     @Excel(name = "简称")
     private String shortName;
 
-    /** 地址 */
-    @ApiModelProperty("地址")
-    @Excel(name = "地址")
+    /** 公司地址 */
+    @ApiModelProperty("公司地址")
+    @Excel(name = "公司地址")
     private String addr;
 
     /** 电话 */
     @ApiModelProperty("电话")
-    @Excel(name = "电话")
     private String tel;
 
     /** 开户银行 */
     @ApiModelProperty("开户银行")
-    @Excel(name = "开户银行")
     private String bank;
 
     /** 银行账号 */
     @ApiModelProperty("银行账号")
-    @Excel(name = "银行账号")
     private String account;
 
     /** 税号 */
     @ApiModelProperty("税号")
-    @Excel(name = "税号")
     private String taxNo;
 
     /** 联系人 */
@@ -77,17 +73,14 @@ public class ScmPurchaseSupplier extends BaseEntity
 
     /** 供应商分类（1核心供应商 2普通供应商） */
     @ApiModelProperty("供应商分类")
-    @Excel(name = "供应商分类", readConverterExp = "1=核心供应商,2=普通供应商")
     private String type;
 
     /** 供应商等级（1优质 2良好 3一般 4较差） */
     @ApiModelProperty("供应商等级")
-    @Excel(name = "供应商等级", readConverterExp = "1=优质,2=良好,3=一般,4=较差")
     private String level;
 
     /** 状态（1正常 0停用） */
     @ApiModelProperty("状态")
-    @Excel(name = "状态", readConverterExp = "1=正常,0=停用")
     private String status;
 
     /** 申请人 */
@@ -101,9 +94,9 @@ public class ScmPurchaseSupplier extends BaseEntity
     @Excel(name = "申请时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date applyTime;
 
-    /** 申请状态：0未提交1待审核2已审核 */
-    @ApiModelProperty("申请状态：0未提交1待审核2已审核")
-    @Excel(name = "申请状态：0未提交1待审核2已审核")
+    /** 申请状态 */
+    @ApiModelProperty("申请状态")
+    @Excel(name = "申请状态")
     private String applyStatus;
 
     /** 审核人 */
@@ -117,17 +110,35 @@ public class ScmPurchaseSupplier extends BaseEntity
     @Excel(name = "审核时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核状态：0审核未通过1审核通过 */
-    @ApiModelProperty("审核状态：0审核未通过1审核通过")
-    @Excel(name = "审核状态：0审核未通过1审核通过")
+    /** 审核状态 */
+    @ApiModelProperty("审核状态")
+    @Excel(name = "审核状态")
     private String auditStatus;
 
     /** 审核意见 */
     @ApiModelProperty("审核意见")
-    @Excel(name = "审核意见")
     private String auditComment;
 
-    public void setId(Long id) 
+    private String applyUserName;
+    private String auditUserName;
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }

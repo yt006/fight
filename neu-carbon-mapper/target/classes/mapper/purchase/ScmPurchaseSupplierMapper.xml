@@ -36,26 +36,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectScmPurchaseSupplierList" parameterType="ScmPurchaseSupplier" resultMap="ScmPurchaseSupplierResult">
         <include refid="selectScmPurchaseSupplierVo"/>
         <where>  
-            <if test="supplierNo != null  and supplierNo != ''"> and supplier_no = #{supplierNo}</if>
-            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
-            <if test="shortName != null  and shortName != ''"> and short_name like concat('%', #{shortName}, '%')</if>
-            <if test="addr != null  and addr != ''"> and addr = #{addr}</if>
-            <if test="tel != null  and tel != ''"> and tel = #{tel}</if>
-            <if test="bank != null  and bank != ''"> and bank = #{bank}</if>
-            <if test="account != null  and account != ''"> and account = #{account}</if>
-            <if test="taxNo != null  and taxNo != ''"> and tax_no = #{taxNo}</if>
+            <if test="name != null  and name != ''"> and name = #{name}</if>
             <if test="contact != null  and contact != ''"> and contact = #{contact}</if>
-            <if test="contactTel != null  and contactTel != ''"> and contact_tel = #{contactTel}</if>
-            <if test="type != null  and type != ''"> and type = #{type}</if>
-            <if test="level != null  and level != ''"> and level = #{level}</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
             <if test="applyUser != null  and applyUser != ''"> and apply_user = #{applyUser}</if>
-            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="params.beginApplyTime != null and params.beginApplyTime != '' and params.endApplyTime != null and params.endApplyTime != ''"> and apply_time between #{params.beginApplyTime} and #{params.endApplyTime}</if>
             <if test="applyStatus != null  and applyStatus != ''"> and apply_status = #{applyStatus}</if>
             <if test="auditUser != null  and auditUser != ''"> and audit_user = #{auditUser}</if>
-            <if test="auditTime != null "> and audit_time = #{auditTime}</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''"> and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}</if>
             <if test="auditStatus != null  and auditStatus != ''"> and audit_status = #{auditStatus}</if>
-            <if test="auditComment != null  and auditComment != ''"> and audit_comment = #{auditComment}</if>
         </where>
     </select>
     
