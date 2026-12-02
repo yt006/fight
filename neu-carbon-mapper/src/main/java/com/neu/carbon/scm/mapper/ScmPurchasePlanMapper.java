@@ -7,7 +7,7 @@ import com.neu.carbon.scm.domain.ScmPurchasePlan;
  * 采购计划Mapper接口
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-02
  */
 public interface ScmPurchasePlanMapper 
 {

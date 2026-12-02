@@ -1,20 +1,20 @@
 package com.neu.carbon.scm.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
 
 /**
  * 采购计划对象 scm_purchase_plan
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-02
  */
 @ApiModel("采购计划")
 public class ScmPurchasePlan extends BaseEntity
@@ -23,6 +23,7 @@ public class ScmPurchasePlan extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 单据编号 */
@@ -35,15 +36,15 @@ public class ScmPurchasePlan extends BaseEntity
     @Excel(name = "申请人")
     private String applyUser;
 
-    /** 申请时间 */
-    @ApiModelProperty(value="申请时间",example = "2021-09-10")
+    /** 申请日期 */
+    @ApiModelProperty(value="申请日期",example = "2021-09-10")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "申请时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @Excel(name = "申请日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date applyTime;
 
-    /** 申请状态：0未提交1待审核 */
-    @ApiModelProperty("申请状态：0未提交1待审核")
-    @Excel(name = "申请状态：0未提交1待审核")
+    /** 申请状态 */
+    @ApiModelProperty("申请状态")
+    @Excel(name = "申请状态")
     private String applyStatus;
 
     /** 审核人 */
@@ -57,17 +58,36 @@ public class ScmPurchasePlan extends BaseEntity
     @Excel(name = "审核日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核状态：0审核未通过1审核通过 */
-    @ApiModelProperty("审核状态：0审核未通过1审核通过")
-    @Excel(name = "审核状态：0审核未通过1审核通过")
+    /** 审核状态 */
+    @ApiModelProperty("审核状态")
+    @Excel(name = "审核状态")
     private String auditStatus;
 
     /** 审核意见 */
     @ApiModelProperty("审核意见")
-    @Excel(name = "审核意见")
     private String auditComment;
 
-    public void setId(Long id) 
+
+    private  String applyUserName;
+    private  String auditUserName;
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
