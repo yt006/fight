@@ -1,21 +1,21 @@
 package com.neu.carbon.scm.domain;
 
-import java.math.BigDecimal;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * 采购合同对象 scm_purchase_contract
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-02
  */
 @ApiModel("采购合同")
 public class ScmPurchaseContract extends BaseEntity
@@ -24,6 +24,7 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 合同编号 */
@@ -33,7 +34,6 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 申请id */
     @ApiModelProperty("申请id")
-    @Excel(name = "申请id")
     private Long applyId;
 
     /** 申请编号 */
@@ -43,7 +43,6 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 供应商id */
     @ApiModelProperty("供应商id")
-    @Excel(name = "供应商id")
     private Long supplierId;
 
     /** 金额 */
@@ -73,9 +72,9 @@ public class ScmPurchaseContract extends BaseEntity
     @Excel(name = "申请时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date applyTime;
 
-    /** 申请状态：0未提交1待审核2已审核 */
-    @ApiModelProperty("申请状态：0未提交1待审核2已审核")
-    @Excel(name = "申请状态：0未提交1待审核2已审核")
+    /** 申请状态 */
+    @ApiModelProperty("申请状态")
+    @Excel(name = "申请状态")
     private String applyStatus;
 
     /** 审核人 */
@@ -89,17 +88,53 @@ public class ScmPurchaseContract extends BaseEntity
     @Excel(name = "审核时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核状态：0驳回1通过 */
-    @ApiModelProperty("审核状态：0驳回1通过")
-    @Excel(name = "审核状态：0驳回1通过")
+    /** 审核状态 */
+    @ApiModelProperty("审核状态")
+    @Excel(name = "审核状态")
     private String auditStatus;
 
     /** 审核意见 */
     @ApiModelProperty("审核意见")
-    @Excel(name = "审核意见")
     private String auditComment;
 
-    public void setId(Long id) 
+    private String supplierName;
+    private String contactName;
+    private String applyUserName;
+    private String auditUserName;
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getContactName() {
+        return contactName;
+    }
+
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
