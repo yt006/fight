@@ -36,26 +36,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectScmSaleContractList" parameterType="ScmSaleContract" resultMap="ScmSaleContractResult">
         <include refid="selectScmSaleContractVo"/>
         <where>  
-            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
-            <if test="orderId != null "> and order_id = #{orderId}</if>
             <if test="orderNo != null  and orderNo != ''"> and order_no = #{orderNo}</if>
-            <if test="workStaff != null  and workStaff != ''"> and work_staff = #{workStaff}</if>
             <if test="customerId != null "> and customer_id = #{customerId}</if>
-            <if test="deliveryDate != null "> and delivery_date = #{deliveryDate}</if>
-            <if test="address != null  and address != ''"> and address = #{address}</if>
-            <if test="contact != null  and contact != ''"> and contact = #{contact}</if>
-            <if test="contactTel != null  and contactTel != ''"> and contact_tel = #{contactTel}</if>
-            <if test="deliveryType != null  and deliveryType != ''"> and delivery_type = #{deliveryType}</if>
-            <if test="contractAmount != null "> and contract_amount = #{contractAmount}</if>
-            <if test="signDate != null "> and sign_date = #{signDate}</if>
+            <if test="params.beginDeliveryDate != null and params.beginDeliveryDate != '' and params.endDeliveryDate != null and params.endDeliveryDate != ''"> and delivery_date between #{params.beginDeliveryDate} and #{params.endDeliveryDate}</if>
+            <if test="params.beginSignDate != null and params.beginSignDate != '' and params.endSignDate != null and params.endSignDate != ''"> and sign_date between #{params.beginSignDate} and #{params.endSignDate}</if>
             <if test="applyUser != null  and applyUser != ''"> and apply_user = #{applyUser}</if>
-            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="params.beginApplyTime != null and params.beginApplyTime != '' and params.endApplyTime != null and params.endApplyTime != ''"> and apply_time between #{params.beginApplyTime} and #{params.endApplyTime}</if>
             <if test="applyStatus != null  and applyStatus != ''"> and apply_status = #{applyStatus}</if>
             <if test="auditUser != null  and auditUser != ''"> and audit_user = #{auditUser}</if>
-            <if test="auditTime != null "> and audit_time = #{auditTime}</if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''"> and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}</if>
             <if test="auditStatus != null  and auditStatus != ''"> and audit_status = #{auditStatus}</if>
-            <if test="auditComment != null  and auditComment != ''"> and audit_comment = #{auditComment}</if>
-            <if test="deliveryFlag != null  and deliveryFlag != ''"> and delivery_flag = #{deliveryFlag}</if>
         </where>
     </select>
     

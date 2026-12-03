@@ -1,21 +1,21 @@
 package com.neu.carbon.scm.domain;
 
-import java.math.BigDecimal;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * 销售合同对象 scm_sale_contract
  * 
  * @author neuedu
- * @date 2026-12-02
+ * @date 2026-12-03
  */
 @ApiModel("销售合同")
 public class ScmSaleContract extends BaseEntity
@@ -24,6 +24,7 @@ public class ScmSaleContract extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 合同编号 */
@@ -33,7 +34,6 @@ public class ScmSaleContract extends BaseEntity
 
     /** 订单id */
     @ApiModelProperty("订单id")
-    @Excel(name = "订单id")
     private Long orderId;
 
     /** 订单编号 */
@@ -48,7 +48,6 @@ public class ScmSaleContract extends BaseEntity
 
     /** 客户id */
     @ApiModelProperty("客户id")
-    @Excel(name = "客户id")
     private Long customerId;
 
     /** 交货日期 */
@@ -59,17 +58,14 @@ public class ScmSaleContract extends BaseEntity
 
     /** 收货地址 */
     @ApiModelProperty("收货地址")
-    @Excel(name = "收货地址")
     private String address;
 
     /** 联系人 */
     @ApiModelProperty("联系人")
-    @Excel(name = "联系人")
     private String contact;
 
     /** 联系电话 */
     @ApiModelProperty("联系电话")
-    @Excel(name = "联系电话")
     private String contactTel;
 
     /** 送货方式 */
@@ -99,9 +95,9 @@ public class ScmSaleContract extends BaseEntity
     @Excel(name = "申请时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date applyTime;
 
-    /** 申请状态：0未提交1待审核2已审核 */
-    @ApiModelProperty("申请状态：0未提交1待审核2已审核")
-    @Excel(name = "申请状态：0未提交1待审核2已审核")
+    /** 申请状态 */
+    @ApiModelProperty("申请状态")
+    @Excel(name = "申请状态")
     private String applyStatus;
 
     /** 审核人 */
@@ -115,22 +111,48 @@ public class ScmSaleContract extends BaseEntity
     @Excel(name = "审核时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核状态：0审核未通过1审核通过 */
-    @ApiModelProperty("审核状态：0审核未通过1审核通过")
-    @Excel(name = "审核状态：0审核未通过1审核通过")
+    /** 审核状态 */
+    @ApiModelProperty("审核状态")
+    @Excel(name = "审核状态")
     private String auditStatus;
 
     /** 审核意见 */
     @ApiModelProperty("审核意见")
-    @Excel(name = "审核意见")
     private String auditComment;
 
     /** 是否生成发货单1是0否 */
     @ApiModelProperty("是否生成发货单1是0否")
-    @Excel(name = "是否生成发货单1是0否")
     private String deliveryFlag;
 
-    public void setId(Long id) 
+    private String applyUserName;
+    private String auditUserName;
+    private String customerName;
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
