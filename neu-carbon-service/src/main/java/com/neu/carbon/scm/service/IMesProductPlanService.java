@@ -7,7 +7,7 @@ import com.neu.carbon.scm.domain.MesProductPlan;
  * 生产计划Service接口
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-03
  */
 public interface IMesProductPlanService 
 {

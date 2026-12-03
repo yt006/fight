@@ -1,34 +1,32 @@
 package com.neu.carbon.scm.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.mes.domain.MesProject;
+import com.neu.carbon.mes.service.IMesProjectService;
+import com.neu.carbon.scm.domain.MesProductPlan;
+import com.neu.carbon.scm.service.IMesProductPlanService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.scm.domain.MesProductPlan;
-import com.neu.carbon.scm.service.IMesProductPlanService;
-import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.common.core.domain.entity.SysUser;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 生产计划Controller
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-03
  */
 @Api(tags = {"生产计划"})
 @RestController
@@ -37,7 +35,10 @@ public class MesProductPlanController extends BaseController
 {
     @Autowired
     private IMesProductPlanService mesProductPlanService;
-
+    @Autowired
+    private IMesProjectService mesProjectService;
+    @Autowired
+    private ISysUserService sysUserService;
     /**
      * 查询生产计划列表
      */
@@ -53,6 +54,22 @@ public class MesProductPlanController extends BaseController
     {
         startPage();
         List<MesProductPlan> list = mesProductPlanService.selectMesProductPlanList(mesProductPlan);
+        for (MesProductPlan p : list) {
+            SysUser user = sysUserService.selectUserById(Long.parseLong(p.getApplyUser()));
+            if (user != null) {
+                p.setApplyUserName(user.getNickName());
+            }
+            if (p.getAuditUser()!=null&&!p.getAuditUser().isEmpty()){
+                SysUser user1 = sysUserService.selectUserById(Long.parseLong(p.getAuditUser()));
+                if (user1!=null) {
+                    p.setAuditUserName(user1.getNickName());
+                }
+            }
+            MesProject project = mesProjectService.selectMesProjectById(p.getProjectId());
+            if (project != null) {
+                p.setProjectName(project.getName());
+            }
+        }
         return getDataTable(list);
     }
 
@@ -86,7 +103,18 @@ public class MesProductPlanController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(mesProductPlanService.selectMesProductPlanById(id));
+        MesProductPlan plan = mesProductPlanService.selectMesProductPlanById(id);
+        SysUser user = sysUserService.selectUserById(Long.parseLong(plan.getApplyUser()));
+        if (user != null) {
+            plan.setApplyUserName(user.getNickName());
+        }
+        if (plan.getAuditUser()!=null&&!plan.getAuditUser().isEmpty()){
+            SysUser user1 = sysUserService.selectUserById(Long.parseLong(plan.getAuditUser()));
+            if (user1!=null) {
+                plan.setAuditUserName(user1.getNickName());
+            }
+        }
+        return AjaxResult.success(plan);
     }
 
     /**
