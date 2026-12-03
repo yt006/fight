@@ -108,7 +108,18 @@ public class ScmPurchaseContractController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(scmPurchaseContractService.selectScmPurchaseContractById(id));
+        ScmPurchaseContract contract = scmPurchaseContractService.selectScmPurchaseContractById(id);
+        if (contract.getApplyUser() != null&&!contract.getApplyUser().isEmpty()) {
+            SysUser user = sysUserService.selectUserById(Long.parseLong(contract.getApplyUser()));
+            if (user != null) {
+                contract.setApplyUserName(user.getNickName());
+            }
+            SysUser user1 = sysUserService.selectUserById(Long.parseLong(contract.getAuditUser()));
+            if (user1 != null) {
+                contract.setAuditUserName(user1.getNickName());
+            }
+        }
+        return AjaxResult.success(contract);
     }
 
     /**
