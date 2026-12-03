@@ -28,16 +28,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectScmSaleDeliveryList" parameterType="ScmSaleDelivery" resultMap="ScmSaleDeliveryResult">
         <include refid="selectScmSaleDeliveryVo"/>
         <where>  
-            <if test="deliveryNo != null  and deliveryNo != ''"> and delivery_no = #{deliveryNo}</if>
-            <if test="contractId != null "> and contract_id = #{contractId}</if>
-            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
-            <if test="customerId != null "> and customer_id = #{customerId}</if>
-            <if test="deliveryType != null  and deliveryType != ''"> and delivery_type = #{deliveryType}</if>
-            <if test="deliveryDate != null "> and delivery_date = #{deliveryDate}</if>
-            <if test="address != null  and address != ''"> and address = #{address}</if>
-            <if test="contact != null  and contact != ''"> and contact = #{contact}</if>
-            <if test="contactTel != null  and contactTel != ''"> and contact_tel = #{contactTel}</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="deliveryNo != null  and deliveryNo != ''"> and delivery_no like concat('%', #{deliveryNo}, '%')</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no like concat('%', #{contractNo}, '%')</if>
+            <if test="customerId != null"> and customer_id = #{customerId}</if>
+            <if test="deliveryDate != null"> and date(delivery_date) = #{deliveryDate}</if>
+            <if test="status != null  and status != ''"> and status like concat('%', #{status}, '%')</if>
+            <if test="createTime != null"> and date(create_time) = #{createTime}</if>
+
+
         </where>
     </select>
     
@@ -53,11 +51,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractId != null">contract_id,</if>
             <if test="contractNo != null">contract_no,</if>
             <if test="customerId != null">customer_id,</if>
-            <if test="deliveryType != null">delivery_type,</if>
+            <if test="deliveryType != null and deliveryType != ''">delivery_type,</if>
             <if test="deliveryDate != null">delivery_date,</if>
-            <if test="address != null">address,</if>
-            <if test="contact != null">contact,</if>
-            <if test="contactTel != null">contact_tel,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="contact != null and contact != ''">contact,</if>
+            <if test="contactTel != null and contactTel != ''">contact_tel,</if>
             <if test="status != null">status,</if>
             <if test="remark != null">remark,</if>
             <if test="createBy != null">create_by,</if>
@@ -68,11 +66,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractId != null">#{contractId},</if>
             <if test="contractNo != null">#{contractNo},</if>
             <if test="customerId != null">#{customerId},</if>
-            <if test="deliveryType != null">#{deliveryType},</if>
+            <if test="deliveryType != null and deliveryType != ''">#{deliveryType},</if>
             <if test="deliveryDate != null">#{deliveryDate},</if>
-            <if test="address != null">#{address},</if>
-            <if test="contact != null">#{contact},</if>
-            <if test="contactTel != null">#{contactTel},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="contact != null and contact != ''">#{contact},</if>
+            <if test="contactTel != null and contactTel != ''">#{contactTel},</if>
             <if test="status != null">#{status},</if>
             <if test="remark != null">#{remark},</if>
             <if test="createBy != null">#{createBy},</if>
@@ -87,11 +85,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractId != null">contract_id = #{contractId},</if>
             <if test="contractNo != null">contract_no = #{contractNo},</if>
             <if test="customerId != null">customer_id = #{customerId},</if>
-            <if test="deliveryType != null">delivery_type = #{deliveryType},</if>
+            <if test="deliveryType != null and deliveryType != ''">delivery_type = #{deliveryType},</if>
             <if test="deliveryDate != null">delivery_date = #{deliveryDate},</if>
-            <if test="address != null">address = #{address},</if>
-            <if test="contact != null">contact = #{contact},</if>
-            <if test="contactTel != null">contact_tel = #{contactTel},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="contact != null and contact != ''">contact = #{contact},</if>
+            <if test="contactTel != null and contactTel != ''">contact_tel = #{contactTel},</if>
             <if test="status != null">status = #{status},</if>
             <if test="remark != null">remark = #{remark},</if>
             <if test="createBy != null">create_by = #{createBy},</if>

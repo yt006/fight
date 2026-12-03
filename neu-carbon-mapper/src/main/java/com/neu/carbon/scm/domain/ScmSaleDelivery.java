@@ -1,20 +1,20 @@
 package com.neu.carbon.scm.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
 
 /**
  * 销售发货单对象 scm_sale_delivery
  * 
  * @author neuedu
- * @date 2026-12-02
+ * @date 2026-12-03
  */
 @ApiModel("销售发货单")
 public class ScmSaleDelivery extends BaseEntity
@@ -23,6 +23,7 @@ public class ScmSaleDelivery extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 发货编号 */
@@ -32,7 +33,6 @@ public class ScmSaleDelivery extends BaseEntity
 
     /** 合同id */
     @ApiModelProperty("合同id")
-    @Excel(name = "合同id")
     private Long contractId;
 
     /** 合同编号 */
@@ -42,7 +42,6 @@ public class ScmSaleDelivery extends BaseEntity
 
     /** 客户id */
     @ApiModelProperty("客户id")
-    @Excel(name = "客户id")
     private Long customerId;
 
     /** 送货方式 */
@@ -71,12 +70,22 @@ public class ScmSaleDelivery extends BaseEntity
     @Excel(name = "联系电话")
     private String contactTel;
 
-    /** 出库状态 0未出库 1已入库 2入库中 */
-    @ApiModelProperty("出库状态 0未出库 1已入库 2入库中")
-    @Excel(name = "出库状态 0未出库 1已入库 2入库中")
+    /** 出库状态 */
+    @ApiModelProperty("出库状态")
+    @Excel(name = "出库状态")
     private String status;
 
-    public void setId(Long id) 
+    private String customerName;
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
