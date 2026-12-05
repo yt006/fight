@@ -3,7 +3,6 @@ package com.neu.carbon.scm.controller;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.neu.carbon.scm.domain.ScmSaleCustomer;
-import com.neu.carbon.scm.domain.ScmSaleDelivery;
 import com.neu.carbon.scm.domain.WmsCarrierApply;
 import com.neu.carbon.scm.domain.WmsOutWarehouseApply;
 import com.neu.carbon.scm.service.IScmSaleCustomerService;
@@ -84,10 +83,10 @@ public class WmsCarrierApplyController extends BaseController
             if (customer!=null){
                 a.setCustomerName(customer.getName());
             }
-            ScmSaleDelivery delivery = scmSaleDeliveryService.selectScmSaleDeliveryById(a.getId());
-            if (delivery!=null){
-                a.setSaleId(delivery.getDeliveryNo());
-            }
+//            ScmSaleDelivery delivery = scmSaleDeliveryService.selectScmSaleDeliveryById(a.getId());
+//            if (delivery!=null){
+//                a.setSaleId(delivery.getSaleDeliveryNo());
+//            }
         }
         return getDataTable(list);
     }

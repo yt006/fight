@@ -1,21 +1,21 @@
 package com.neu.carbon.mes.domain;
 
-import java.util.List;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
+import java.util.List;
 
 /**
  * 生产作业对象 mes_product_job
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-04
  */
 @ApiModel("生产作业")
 public class MesProductJob extends BaseEntity
@@ -34,17 +34,14 @@ public class MesProductJob extends BaseEntity
 
     /** 生产计划编号 */
     @ApiModelProperty("生产计划编号")
-    @Excel(name = "生产计划编号")
     private Long planId;
 
     /** 计划排产编号 */
     @ApiModelProperty("计划排产编号")
-    @Excel(name = "计划排产编号")
     private Long scheduleId;
 
     /** 产品id */
     @ApiModelProperty("产品id")
-    @Excel(name = "产品id")
     private Long productId;
 
     /** 开始时间 */
@@ -61,13 +58,66 @@ public class MesProductJob extends BaseEntity
 
     /** 生产数量 */
     @ApiModelProperty("生产数量")
-    @Excel(name = "生产数量")
     private Long productQuantity;
 
-    /** 作业状态：0未执行1执行中2已完成3异常 */
-    @ApiModelProperty("作业状态：0未执行1执行中2已完成3异常")
-    @Excel(name = "作业状态：0未执行1执行中2已完成3异常")
+    /** 作业状态 */
+    @ApiModelProperty("作业状态")
     private String status;
+
+    private String productPlan;
+    private String planScheduler;
+    private String productName;
+    private String productModel;
+    private String productSpecification;
+    private String productUnit;
+
+    public String getProductPlan() {
+        return productPlan;
+    }
+
+    public void setProductPlan(String productPlan) {
+        this.productPlan = productPlan;
+    }
+
+    public String getPlanScheduler() {
+        return planScheduler;
+    }
+
+    public void setPlanScheduler(String planScheduler) {
+        this.planScheduler = planScheduler;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductModel() {
+        return productModel;
+    }
+
+    public void setProductModel(String productModel) {
+        this.productModel = productModel;
+    }
+
+    public String getProductSpecification() {
+        return productSpecification;
+    }
+
+    public void setProductSpecification(String productSpecification) {
+        this.productSpecification = productSpecification;
+    }
+
+    public String getProductUnit() {
+        return productUnit;
+    }
+
+    public void setProductUnit(String productUnit) {
+        this.productUnit = productUnit;
+    }
 
     /** 生产作业物料信息 */
 	@ApiModelProperty(hidden = true)

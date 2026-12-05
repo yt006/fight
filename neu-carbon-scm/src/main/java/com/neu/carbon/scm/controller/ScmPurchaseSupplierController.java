@@ -62,7 +62,7 @@ public class ScmPurchaseSupplierController extends BaseController
                 if (user1 != null) {
                     supplier.setAuditUserName(user1.getNickName());
                 }
-            }
+            } 
 
         }
         return getDataTable(list);

@@ -1,34 +1,35 @@
 package com.neu.carbon.mes.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.mes.domain.MesProductJob;
+import com.neu.carbon.mes.domain.MesProductJobMaterial;
+import com.neu.carbon.mes.domain.MesProductSchedule;
+import com.neu.carbon.mes.service.IMesProductJobService;
+import com.neu.carbon.mes.service.IMesProductScheduleService;
+import com.neu.carbon.scm.domain.MesProductPlan;
+import com.neu.carbon.scm.service.IMesProductPlanService;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.mes.domain.MesProductJob;
-import com.neu.carbon.mes.service.IMesProductJobService;
-import com.neu.common.utils.poi.ExcelUtil;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 生产作业Controller
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-04
  */
 @Api(tags = {"生产作业"})
 @RestController
@@ -37,6 +38,15 @@ public class MesProductJobController extends BaseController
 {
     @Autowired
     private IMesProductJobService mesProductJobService;
+    //注入物料service
+    @Autowired
+    private IWmsMaterialInfoService wmsMaterialInfoService;
+    //注入生产计划service
+    @Autowired
+    private IMesProductPlanService mesProductPlanService;
+    //注入计划排产service
+    @Autowired
+    private IMesProductScheduleService  mesProductScheduleService;
 
     /**
      * 查询生产作业列表
@@ -53,6 +63,23 @@ public class MesProductJobController extends BaseController
     {
         startPage();
         List<MesProductJob> list = mesProductJobService.selectMesProductJobList(mesProductJob);
+        for (MesProductJob job : list) {
+            MesProductPlan plan = mesProductPlanService.selectMesProductPlanById(job.getPlanId());
+            if (plan != null) {
+                job.setProductPlan(plan.getSerialNo());
+            }
+            MesProductSchedule schedule = mesProductScheduleService.selectMesProductScheduleById(job.getScheduleId());
+            if (schedule != null) {
+                job.setPlanScheduler((schedule.getSerialNo()));
+            }
+            WmsMaterialInfo info = wmsMaterialInfoService.selectWmsMaterialInfoById(job.getProductId());
+            if (info != null) {
+                job.setProductName(info.getName());
+                job.setProductModel(info.getModel());
+                job.setProductSpecification(info.getSpecification());
+                job.setProductUnit(info.getUnit());
+            }
+        }
         return getDataTable(list);
     }
 
@@ -86,7 +113,19 @@ public class MesProductJobController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(mesProductJobService.selectMesProductJobById(id));
+        MesProductJob job = mesProductJobService.selectMesProductJobById(id);
+        List<MesProductJobMaterial> list1 = job.getMesProductJobMaterialList();
+        for (MesProductJobMaterial material : list1) {
+            WmsMaterialInfo info = wmsMaterialInfoService.selectWmsMaterialInfoById(material.getMaterialId());
+            if (info != null) {
+                material.setMaterialName(info.getName());
+                material.setMaterialModel(info.getModel());
+                material.setMaterialSpecification(info.getSpecification());
+                material.setMaterialUnit(info.getUnit());
+            }
+        }
+
+        return AjaxResult.success(job);
     }
 
     /**

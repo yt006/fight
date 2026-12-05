@@ -8,7 +8,7 @@ import com.neu.carbon.mes.domain.MesProductJobMaterial;
  * 生产作业Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-04
  */
 public interface MesProductJobMapper 
 {

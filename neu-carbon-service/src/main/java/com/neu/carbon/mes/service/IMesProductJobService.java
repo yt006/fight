@@ -7,7 +7,7 @@ import com.neu.carbon.mes.domain.MesProductJob;
  * 生产作业Service接口
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-04
  */
 public interface IMesProductJobService 
 {

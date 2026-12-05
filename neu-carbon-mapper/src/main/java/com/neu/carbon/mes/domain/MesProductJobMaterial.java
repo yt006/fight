@@ -9,7 +9,7 @@ import com.neu.common.core.domain.BaseEntity;
  * 生产作业物料对象 mes_product_job_material
  * 
  * @author neuedu
- * @date 2026-11-26
+ * @date 2026-12-04
  */
 public class MesProductJobMaterial extends BaseEntity
 {
@@ -34,7 +34,44 @@ public class MesProductJobMaterial extends BaseEntity
     @Excel(name = "备注")
     private String detailRemark;
 
-    public void setId(Long id) 
+    private String materialName;
+    private String materialModel;
+    private String materialSpecification;
+    private String materialUnit;
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialModel() {
+        return materialModel;
+    }
+
+    public void setMaterialModel(String materialModel) {
+        this.materialModel = materialModel;
+    }
+
+    public String getMaterialSpecification() {
+        return materialSpecification;
+    }
+
+    public void setMaterialSpecification(String materialSpecification) {
+        this.materialSpecification = materialSpecification;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
