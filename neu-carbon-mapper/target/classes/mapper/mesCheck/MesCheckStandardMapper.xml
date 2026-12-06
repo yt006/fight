@@ -24,8 +24,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="materialId != null "> and material_id = #{materialId}</if>
             <if test="checkItemName != null  and checkItemName != ''"> and check_item_name like concat('%', #{checkItemName}, '%')</if>
             <if test="checkType != null  and checkType != ''"> and check_type = #{checkType}</if>
-            <if test="maxValue != null "> and max_value = #{maxValue}</if>
-            <if test="minValue != null "> and min_value = #{minValue}</if>
         </where>
     </select>
     
@@ -38,16 +36,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into mes_check_standard
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="materialId != null">material_id,</if>
-            <if test="checkItemName != null">check_item_name,</if>
-            <if test="checkType != null">check_type,</if>
+            <if test="checkItemName != null and checkItemName != ''">check_item_name,</if>
+            <if test="checkType != null and checkType != ''">check_type,</if>
             <if test="maxValue != null">max_value,</if>
             <if test="minValue != null">min_value,</if>
             <if test="remark != null">remark,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="materialId != null">#{materialId},</if>
-            <if test="checkItemName != null">#{checkItemName},</if>
-            <if test="checkType != null">#{checkType},</if>
+            <if test="checkItemName != null and checkItemName != ''">#{checkItemName},</if>
+            <if test="checkType != null and checkType != ''">#{checkType},</if>
             <if test="maxValue != null">#{maxValue},</if>
             <if test="minValue != null">#{minValue},</if>
             <if test="remark != null">#{remark},</if>
@@ -58,8 +56,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update mes_check_standard
         <trim prefix="SET" suffixOverrides=",">
             <if test="materialId != null">material_id = #{materialId},</if>
-            <if test="checkItemName != null">check_item_name = #{checkItemName},</if>
-            <if test="checkType != null">check_type = #{checkType},</if>
+            <if test="checkItemName != null and checkItemName != ''">check_item_name = #{checkItemName},</if>
+            <if test="checkType != null and checkType != ''">check_type = #{checkType},</if>
             <if test="maxValue != null">max_value = #{maxValue},</if>
             <if test="minValue != null">min_value = #{minValue},</if>
             <if test="remark != null">remark = #{remark},</if>

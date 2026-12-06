@@ -7,7 +7,7 @@ import com.neu.carbon.mes.domain.MesCheckStandard;
  * 质检标准Service接口
  * 
  * @author neuedu
- * @date 2026-11-27
+ * @date 2026-12-06
  */
 public interface IMesCheckStandardService 
 {

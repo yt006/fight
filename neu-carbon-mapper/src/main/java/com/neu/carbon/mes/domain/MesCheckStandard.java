@@ -12,7 +12,7 @@ import io.swagger.annotations.ApiModelProperty;
  * 质检标准对象 mes_check_standard
  * 
  * @author neuedu
- * @date 2026-11-27
+ * @date 2026-12-06
  */
 @ApiModel("质检标准")
 public class MesCheckStandard extends BaseEntity
@@ -21,21 +21,21 @@ public class MesCheckStandard extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 物料分类 */
     @ApiModelProperty("物料分类")
-    @Excel(name = "物料分类")
     private Long materialId;
 
-    /** 检验项目名称 */
-    @ApiModelProperty("检验项目名称")
-    @Excel(name = "检验项目名称")
+    /** 检验项目 */
+    @ApiModelProperty("检验项目")
+    @Excel(name = "检验项目")
     private String checkItemName;
 
-    /** 检验类型：1来料检验2产品检验3生产采样 */
-    @ApiModelProperty("检验类型：1来料检验2产品检验3生产采样")
-    @Excel(name = "检验类型：1来料检验2产品检验3生产采样")
+    /** 检验类型 */
+    @ApiModelProperty("检验类型")
+    @Excel(name = "检验类型")
     private String checkType;
 
     /** 标准值上限 */
@@ -48,7 +48,44 @@ public class MesCheckStandard extends BaseEntity
     @Excel(name = "标准值下限")
     private Long minValue;
 
-    public void setId(Long id) 
+    private String productName;
+    private String productModel;
+    private String productSpecification;
+    private String productUnit;
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductModel() {
+        return productModel;
+    }
+
+    public void setProductModel(String productModel) {
+        this.productModel = productModel;
+    }
+
+    public String getProductSpecification() {
+        return productSpecification;
+    }
+
+    public void setProductSpecification(String productSpecification) {
+        this.productSpecification = productSpecification;
+    }
+
+    public String getProductUnit() {
+        return productUnit;
+    }
+
+    public void setProductUnit(String productUnit) {
+        this.productUnit = productUnit;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -115,6 +152,4 @@ public class MesCheckStandard extends BaseEntity
             .append("remark", getRemark())
             .toString();
     }
-
-
 }
