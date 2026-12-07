@@ -2,12 +2,13 @@ package com.neu.carbon.scm.mapper;
 
 import java.util.List;
 import com.neu.carbon.scm.domain.ScmSaleContract;
+import com.neu.carbon.scm.domain.ScmSaleContractDetail;
 
 /**
  * 销售合同Mapper接口
  * 
  * @author neuedu
- * @date 2026-12-03
+ * @date 2026-12-07
  */
 public interface ScmSaleContractMapper 
 {
@@ -58,4 +59,29 @@ public interface ScmSaleContractMapper
      * @return 结果
      */
     public int deleteScmSaleContractByIds(Long[] ids);
+
+    /**
+     * 批量删除合同明细
+     * 
+     * @param ids 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteScmSaleContractDetailByContractIds(Long[] ids);
+    
+    /**
+     * 批量新增合同明细
+     * 
+     * @param scmSaleContractDetailList 合同明细列表
+     * @return 结果
+     */
+    public int batchScmSaleContractDetail(List<ScmSaleContractDetail> scmSaleContractDetailList);
+    
+
+    /**
+     * 通过销售合同ID删除合同明细信息
+     * 
+     * @param id 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteScmSaleContractDetailByContractId(Long id);
 }

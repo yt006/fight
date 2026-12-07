@@ -10,12 +10,13 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 销售合同对象 scm_sale_contract
  * 
  * @author neuedu
- * @date 2026-12-03
+ * @date 2026-12-07
  */
 @ApiModel("销售合同")
 public class ScmSaleContract extends BaseEntity
@@ -29,7 +30,6 @@ public class ScmSaleContract extends BaseEntity
 
     /** 合同编号 */
     @ApiModelProperty("合同编号")
-    @Excel(name = "合同编号")
     private String contractNo;
 
     /** 订单id */
@@ -43,7 +43,6 @@ public class ScmSaleContract extends BaseEntity
 
     /** 业务员 */
     @ApiModelProperty("业务员")
-    @Excel(name = "业务员")
     private String workStaff;
 
     /** 客户id */
@@ -62,26 +61,25 @@ public class ScmSaleContract extends BaseEntity
 
     /** 联系人 */
     @ApiModelProperty("联系人")
+    @Excel(name = "联系人")
     private String contact;
 
-    /** 联系电话 */
-    @ApiModelProperty("联系电话")
+    /** 联系方式 */
+    @ApiModelProperty("联系方式")
+    @Excel(name = "联系方式")
     private String contactTel;
 
     /** 送货方式 */
     @ApiModelProperty("送货方式")
-    @Excel(name = "送货方式")
     private String deliveryType;
 
     /** 合同金额 */
     @ApiModelProperty("合同金额")
-    @Excel(name = "合同金额")
     private BigDecimal contractAmount;
 
     /** 签订日期 */
     @ApiModelProperty(value="签订日期",example = "2021-09-10")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "签订日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date signDate;
 
     /** 申请人 */
@@ -124,9 +122,26 @@ public class ScmSaleContract extends BaseEntity
     @ApiModelProperty("是否生成发货单1是0否")
     private String deliveryFlag;
 
+    private String customerName;
+    private BigDecimal sumMoney;
     private String applyUserName;
     private String auditUserName;
-    private String customerName;
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public BigDecimal getSumMoney() {
+        return sumMoney;
+    }
+
+    public void setSumMoney(BigDecimal sumMoney) {
+        this.sumMoney = sumMoney;
+    }
 
     public String getApplyUserName() {
         return applyUserName;
@@ -144,15 +159,11 @@ public class ScmSaleContract extends BaseEntity
         this.auditUserName = auditUserName;
     }
 
-    public String getCustomerName() {
-        return customerName;
-    }
+    /** 合同明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<ScmSaleContractDetail> scmSaleContractDetailList;
 
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
-    }
-
-    public void setId(Long id)
+    public void setId(Long id) 
     {
         this.id = id;
     }
@@ -342,6 +353,16 @@ public class ScmSaleContract extends BaseEntity
         return deliveryFlag;
     }
 
+    public List<ScmSaleContractDetail> getScmSaleContractDetailList()
+    {
+        return scmSaleContractDetailList;
+    }
+
+    public void setScmSaleContractDetailList(List<ScmSaleContractDetail> scmSaleContractDetailList)
+    {
+        this.scmSaleContractDetailList = scmSaleContractDetailList;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -367,6 +388,7 @@ public class ScmSaleContract extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("deliveryFlag", getDeliveryFlag())
+            .append("scmSaleContractDetailList", getScmSaleContractDetailList())
             .toString();
     }
 }
