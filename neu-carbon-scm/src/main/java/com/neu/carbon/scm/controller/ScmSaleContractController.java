@@ -72,6 +72,8 @@ public class ScmSaleContractController extends BaseController
             if (order != null) {
                 c.setSumMoney(order.getOrderAmount());
             }
+
+
             SysUser user = sysUserService.selectUserById(Long.parseLong(c.getApplyUser()));
             if (user != null) {
                 c.setApplyUserName(user.getNickName());
