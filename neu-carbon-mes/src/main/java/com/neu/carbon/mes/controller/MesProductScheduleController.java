@@ -2,8 +2,10 @@ package com.neu.carbon.mes.controller;
 
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import com.neu.carbon.mes.domain.MesProductSchedule;
-import com.neu.carbon.mes.service.IMesProductScheduleService;
+import com.neu.carbon.mes.domain.*;
+import com.neu.carbon.mes.service.*;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -31,7 +33,16 @@ public class MesProductScheduleController extends BaseController
 {
     @Autowired
     private IMesProductScheduleService mesProductScheduleService;
-    
+    @Autowired
+    private IWmsMaterialInfoService  wmsMaterialInfoService;
+    @Autowired
+    private IMesProjectService  mesProjectService;
+    @Autowired
+    private IMesProductBomService mesProductBomService;
+    @Autowired
+    private IMesFactoryModelService  mesFactoryModelService;
+    @Autowired
+    private IMesProcessModelService  mesProcessModelService;
 
     /**
      * 查询计划排产列表
@@ -48,6 +59,28 @@ public class MesProductScheduleController extends BaseController
     {
         startPage();
         List<MesProductSchedule> list = mesProductScheduleService.selectMesProductScheduleList(mesProductSchedule);
+//        for (MesProductSchedule s : list) {
+//            WmsMaterialInfo info = wmsMaterialInfoService.selectWmsMaterialInfoById(s.getMaterialId());
+//            if (info != null) {
+//                s.setProductName(info.getName());
+//            }
+//            MesProject project = mesProjectService.selectMesProjectById(s.getProjectId());
+//            if (project != null) {
+//                s.setProjectName(project.getName());
+//            }
+//            MesProductBom bom = mesProductBomService.selectMesProductBomById(s.getBomId());
+//            if (bom != null) {
+//                s.setBomName(bom.getName());
+//            }
+//            MesFactoryModel model = mesFactoryModelService.selectMesFactoryModelById(s.getProductLineId());
+//            if (model != null) {
+//                s.setProductLineName(model.getProductLineName());
+//            }
+//            MesProcessModel id = mesProcessModelService.selectMesProcessModelById(s.getProcessId());
+//            if (id != null) {
+//                s.setProcessName(id.getProcessName());
+//            }
+//        }
         return getDataTable(list);
     }
 
@@ -81,7 +114,28 @@ public class MesProductScheduleController extends BaseController
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
-        return AjaxResult.success(mesProductScheduleService.selectMesProductScheduleById(id));
+        MesProductSchedule s= mesProductScheduleService.selectMesProductScheduleById(id);
+        WmsMaterialInfo info = wmsMaterialInfoService.selectWmsMaterialInfoById(s.getMaterialId());
+        if (info != null) {
+            s.setProductName(info.getName());
+        }
+        MesProject project = mesProjectService.selectMesProjectById(s.getProjectId());
+        if (project != null) {
+            s.setProjectName(project.getName());
+        }
+        MesProductBom bom = mesProductBomService.selectMesProductBomById(s.getBomId());
+        if (bom != null) {
+            s.setBomName(bom.getName());
+        }
+        MesFactoryModel model = mesFactoryModelService.selectMesFactoryModelById(s.getProductLineId());
+        if (model != null) {
+            s.setProductLineName(model.getProductLineName());
+        }
+        MesProcessModel id1 = mesProcessModelService.selectMesProcessModelById(s.getProcessId());
+        if (id != null) {
+            s.setProcessName(id1.getProcessName());
+        }
+        return AjaxResult.success(s);
     }
 
     /**
