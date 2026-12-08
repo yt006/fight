@@ -25,12 +25,12 @@ import com.neu.common.utils.poi.ExcelUtil;
 import com.neu.common.core.page.TableDataInfo;
 
 /**
- * 物料档案管理Controller
+ * 物料档案Controller
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-08
  */
-@Api(tags = {"物料档案管理"})
+@Api(tags = {"物料档案"})
 @RestController
 @RequestMapping("/material/materialInfo")
 public class WmsMaterialInfoController extends BaseController
@@ -39,10 +39,10 @@ public class WmsMaterialInfoController extends BaseController
     private IWmsMaterialInfoService wmsMaterialInfoService;
 
     /**
-     * 查询物料档案管理列表
+     * 查询物料档案列表
      */
     @GetMapping("/list")
-    @ApiOperation("查询物料档案管理列表")
+    @ApiOperation("查询物料档案列表")
     @DynamicResponseParameters(properties = {
 	        @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
@@ -57,15 +57,15 @@ public class WmsMaterialInfoController extends BaseController
     }
 
     /**
-     * 导出物料档案管理列表
+     * 导出物料档案列表
      */
-    @ApiOperation("导出物料档案管理列表")
+    @ApiOperation("导出物料档案列表")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "文件名")
     })
     @PreAuthorize("@ss.hasPermi('material:materialInfo:export')")
-    @Log(title = "物料档案管理", businessType = BusinessType.EXPORT)
+    @Log(title = "物料档案", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public AjaxResult export(WmsMaterialInfo wmsMaterialInfo)
     {
@@ -75,9 +75,9 @@ public class WmsMaterialInfoController extends BaseController
     }
 
     /**
-     * 获取物料档案管理详细信息
+     * 获取物料档案详细信息
      */
-    @ApiOperation("获取物料档案管理详细信息")
+    @ApiOperation("获取物料档案详细信息")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = WmsMaterialInfo.class),
@@ -90,15 +90,15 @@ public class WmsMaterialInfoController extends BaseController
     }
 
     /**
-     * 新增物料档案管理
+     * 新增物料档案
      */
-    @ApiOperation("新增物料档案管理")
+    @ApiOperation("新增物料档案")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('material:materialInfo:add')")
-    @Log(title = "物料档案管理", businessType = BusinessType.INSERT)
+    @Log(title = "物料档案", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody WmsMaterialInfo wmsMaterialInfo)
     {
@@ -106,15 +106,15 @@ public class WmsMaterialInfoController extends BaseController
     }
 
     /**
-     * 修改物料档案管理
+     * 修改物料档案
      */
-    @ApiOperation("修改物料档案管理")
+    @ApiOperation("修改物料档案")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('material:materialInfo:edit')")
-    @Log(title = "物料档案管理", businessType = BusinessType.UPDATE)
+    @Log(title = "物料档案", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody WmsMaterialInfo wmsMaterialInfo)
     {
@@ -122,15 +122,15 @@ public class WmsMaterialInfoController extends BaseController
     }
 
     /**
-     * 删除物料档案管理
+     * 删除物料档案
      */
-    @ApiOperation("删除物料档案管理")
+    @ApiOperation("删除物料档案")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('material:materialInfo:remove')")
-    @Log(title = "物料档案管理", businessType = BusinessType.DELETE)
+    @Log(title = "物料档案", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids)
     {

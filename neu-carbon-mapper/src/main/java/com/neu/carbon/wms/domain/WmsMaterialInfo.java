@@ -10,23 +10,23 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
- * 物料档案管理对象 wms_material_info
+ * 物料档案对象 wms_material_info
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-08
  */
-@ApiModel("物料档案管理")
+@ApiModel("物料档案")
 public class WmsMaterialInfo extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 分类编号 */
     @ApiModelProperty("分类编号")
-    @Excel(name = "分类编号")
     private Long categoryId;
 
     /** 物料编码 */

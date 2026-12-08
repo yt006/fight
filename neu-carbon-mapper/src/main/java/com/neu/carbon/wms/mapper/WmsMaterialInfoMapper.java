@@ -4,55 +4,55 @@ import java.util.List;
 import com.neu.carbon.wms.domain.WmsMaterialInfo;
 
 /**
- * 物料档案管理Mapper接口
+ * 物料档案Mapper接口
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-08
  */
 public interface WmsMaterialInfoMapper 
 {
     /**
-     * 查询物料档案管理
+     * 查询物料档案
      * 
-     * @param id 物料档案管理ID
-     * @return 物料档案管理
+     * @param id 物料档案ID
+     * @return 物料档案
      */
     public WmsMaterialInfo selectWmsMaterialInfoById(Long id);
 
     /**
-     * 查询物料档案管理列表
+     * 查询物料档案列表
      * 
-     * @param wmsMaterialInfo 物料档案管理
-     * @return 物料档案管理集合
+     * @param wmsMaterialInfo 物料档案
+     * @return 物料档案集合
      */
     public List<WmsMaterialInfo> selectWmsMaterialInfoList(WmsMaterialInfo wmsMaterialInfo);
 
     /**
-     * 新增物料档案管理
+     * 新增物料档案
      * 
-     * @param wmsMaterialInfo 物料档案管理
+     * @param wmsMaterialInfo 物料档案
      * @return 结果
      */
     public int insertWmsMaterialInfo(WmsMaterialInfo wmsMaterialInfo);
 
     /**
-     * 修改物料档案管理
+     * 修改物料档案
      * 
-     * @param wmsMaterialInfo 物料档案管理
+     * @param wmsMaterialInfo 物料档案
      * @return 结果
      */
     public int updateWmsMaterialInfo(WmsMaterialInfo wmsMaterialInfo);
 
     /**
-     * 删除物料档案管理
+     * 删除物料档案
      * 
-     * @param id 物料档案管理ID
+     * @param id 物料档案ID
      * @return 结果
      */
     public int deleteWmsMaterialInfoById(Long id);
 
     /**
-     * 批量删除物料档案管理
+     * 批量删除物料档案
      * 
      * @param ids 需要删除的数据ID
      * @return 结果

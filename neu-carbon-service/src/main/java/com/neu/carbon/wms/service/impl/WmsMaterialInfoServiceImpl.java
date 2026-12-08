@@ -9,10 +9,10 @@ import com.neu.carbon.wms.domain.WmsMaterialInfo;
 import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 
 /**
- * 物料档案管理Service业务层处理
+ * 物料档案Service业务层处理
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-08
  */
 @Service
 public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService 
@@ -21,10 +21,10 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     private WmsMaterialInfoMapper wmsMaterialInfoMapper;
 
     /**
-     * 查询物料档案管理
+     * 查询物料档案
      * 
-     * @param id 物料档案管理ID
-     * @return 物料档案管理
+     * @param id 物料档案ID
+     * @return 物料档案
      */
     @Override
     public WmsMaterialInfo selectWmsMaterialInfoById(Long id)
@@ -33,10 +33,10 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     }
 
     /**
-     * 查询物料档案管理列表
+     * 查询物料档案列表
      * 
-     * @param wmsMaterialInfo 物料档案管理
-     * @return 物料档案管理
+     * @param wmsMaterialInfo 物料档案
+     * @return 物料档案
      */
     @Override
     public List<WmsMaterialInfo> selectWmsMaterialInfoList(WmsMaterialInfo wmsMaterialInfo)
@@ -45,9 +45,9 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     }
 
     /**
-     * 新增物料档案管理
+     * 新增物料档案
      * 
-     * @param wmsMaterialInfo 物料档案管理
+     * @param wmsMaterialInfo 物料档案
      * @return 结果
      */
     @Override
@@ -58,9 +58,9 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     }
 
     /**
-     * 修改物料档案管理
+     * 修改物料档案
      * 
-     * @param wmsMaterialInfo 物料档案管理
+     * @param wmsMaterialInfo 物料档案
      * @return 结果
      */
     @Override
@@ -71,9 +71,9 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     }
 
     /**
-     * 批量删除物料档案管理
+     * 批量删除物料档案
      * 
-     * @param ids 需要删除的物料档案管理ID
+     * @param ids 需要删除的物料档案ID
      * @return 结果
      */
     @Override
@@ -83,9 +83,9 @@ public class WmsMaterialInfoServiceImpl implements IWmsMaterialInfoService
     }
 
     /**
-     * 删除物料档案管理信息
+     * 删除物料档案信息
      * 
-     * @param id 物料档案管理ID
+     * @param id 物料档案ID
      * @return 结果
      */
     @Override
