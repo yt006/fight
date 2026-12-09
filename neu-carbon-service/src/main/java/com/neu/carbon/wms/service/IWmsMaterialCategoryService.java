@@ -6,8 +6,8 @@ import com.neu.carbon.wms.domain.WmsMaterialCategory;
 /**
  * 物料分类Service接口
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-09
  */
 public interface IWmsMaterialCategoryService 
 {

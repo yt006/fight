@@ -1,19 +1,17 @@
 package com.neu.carbon.wms.service.impl;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.neu.carbon.wms.domain.WmsMaterialCategory;
 import com.neu.carbon.wms.mapper.WmsMaterialCategoryMapper;
+import com.neu.carbon.wms.domain.WmsMaterialCategory;
 import com.neu.carbon.wms.service.IWmsMaterialCategoryService;
 
 /**
  * 物料分类Service业务层处理
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-09
  */
 @Service
 public class WmsMaterialCategoryServiceImpl implements IWmsMaterialCategoryService 

@@ -12,7 +12,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="freezeInventory"    column="freeze_inventory"    />
         <result property="maxInventory"    column="max_inventory"    />
         <result property="minInventory"    column="min_inventory"    />
-        
+
     </resultMap>
 
     <resultMap id="WmsWarehouseMaterialWmsWarehouseMaterialDetailResult" type="WmsWarehouseMaterial" extends="WmsWarehouseMaterialResult">

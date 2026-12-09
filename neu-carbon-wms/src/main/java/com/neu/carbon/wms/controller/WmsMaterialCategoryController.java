@@ -22,12 +22,13 @@ import com.neu.common.enums.BusinessType;
 import com.neu.carbon.wms.domain.WmsMaterialCategory;
 import com.neu.carbon.wms.service.IWmsMaterialCategoryService;
 import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.common.core.page.TableDataInfo;
 
 /**
  * 物料分类Controller
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-09
  */
 @Api(tags = {"物料分类"})
 @RestController
@@ -40,18 +41,19 @@ public class WmsMaterialCategoryController extends BaseController
     /**
      * 查询物料分类列表
      */
-    @PreAuthorize("@ss.hasPermi('material:materialCategory:list')")
     @GetMapping("/list")
     @ApiOperation("查询物料分类列表")
     @DynamicResponseParameters(properties = {
+	        @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
-            @DynamicParameter(name = "data", value = "返回业务数据（数组类型）", dataTypeClass = WmsMaterialCategory.class),
+            @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = WmsMaterialCategory.class),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    public AjaxResult list(WmsMaterialCategory wmsMaterialCategory)
+    public TableDataInfo list(WmsMaterialCategory wmsMaterialCategory)
     {
+        startPage();
         List<WmsMaterialCategory> list = wmsMaterialCategoryService.selectWmsMaterialCategoryList(wmsMaterialCategory);
-        return AjaxResult.success(list);
+        return getDataTable(list);
     }
 
     /**
@@ -81,7 +83,6 @@ public class WmsMaterialCategoryController extends BaseController
             @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = WmsMaterialCategory.class),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('material:materialCategory:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {

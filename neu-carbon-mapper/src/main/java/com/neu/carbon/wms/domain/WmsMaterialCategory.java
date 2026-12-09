@@ -3,7 +3,7 @@ package com.neu.carbon.wms.domain;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
-import com.neu.common.core.domain.TreeEntity;
+import com.neu.common.core.domain.BaseEntity;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -11,16 +11,17 @@ import io.swagger.annotations.ApiModelProperty;
 /**
  * 物料分类对象 wms_material_category
  * 
- * @author neusoft
- * @date 2022-06-23
+ * @author neuedu
+ * @date 2026-12-09
  */
 @ApiModel("物料分类")
-public class WmsMaterialCategory extends TreeEntity
+public class WmsMaterialCategory extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 分类编码 */
@@ -32,6 +33,10 @@ public class WmsMaterialCategory extends TreeEntity
     @ApiModelProperty("分类名称")
     @Excel(name = "分类名称")
     private String name;
+
+    /** 父级分类编号 */
+    @ApiModelProperty("父级分类编号")
+    private Long parentId;
 
     public void setId(Long id) 
     {
@@ -59,6 +64,15 @@ public class WmsMaterialCategory extends TreeEntity
     public String getName() 
     {
         return name;
+    }
+    public void setParentId(Long parentId) 
+    {
+        this.parentId = parentId;
+    }
+
+    public Long getParentId() 
+    {
+        return parentId;
     }
 
     @Override
