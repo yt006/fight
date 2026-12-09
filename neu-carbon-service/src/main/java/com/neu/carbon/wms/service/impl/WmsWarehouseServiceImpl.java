@@ -1,18 +1,17 @@
 package com.neu.carbon.wms.service.impl;
 
-import com.neu.carbon.wms.domain.WmsWarehouse;
-import com.neu.carbon.wms.mapper.WmsWarehouseMapper;
-import com.neu.carbon.wms.service.IWmsWarehouseService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import com.neu.carbon.wms.mapper.WmsWarehouseMapper;
+import com.neu.carbon.wms.domain.WmsWarehouse;
+import com.neu.carbon.wms.service.IWmsWarehouseService;
 
 /**
- * 仓库管理Service业务层处理
+ * 仓库信息Service业务层处理
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-09
  */
 @Service
 public class WmsWarehouseServiceImpl implements IWmsWarehouseService 
@@ -21,10 +20,10 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     private WmsWarehouseMapper wmsWarehouseMapper;
 
     /**
-     * 查询仓库管理
+     * 查询仓库信息
      * 
-     * @param id 仓库管理ID
-     * @return 仓库管理
+     * @param id 仓库信息ID
+     * @return 仓库信息
      */
     @Override
     public WmsWarehouse selectWmsWarehouseById(Long id)
@@ -33,10 +32,10 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     }
 
     /**
-     * 查询仓库管理列表
+     * 查询仓库信息列表
      * 
-     * @param wmsWarehouse 仓库管理
-     * @return 仓库管理
+     * @param wmsWarehouse 仓库信息
+     * @return 仓库信息
      */
     @Override
     public List<WmsWarehouse> selectWmsWarehouseList(WmsWarehouse wmsWarehouse)
@@ -45,9 +44,9 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     }
 
     /**
-     * 新增仓库管理
+     * 新增仓库信息
      * 
-     * @param wmsWarehouse 仓库管理
+     * @param wmsWarehouse 仓库信息
      * @return 结果
      */
     @Override
@@ -57,9 +56,9 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     }
 
     /**
-     * 修改仓库管理
+     * 修改仓库信息
      * 
-     * @param wmsWarehouse 仓库管理
+     * @param wmsWarehouse 仓库信息
      * @return 结果
      */
     @Override
@@ -69,9 +68,9 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     }
 
     /**
-     * 批量删除仓库管理
+     * 批量删除仓库信息
      * 
-     * @param ids 需要删除的仓库管理ID
+     * @param ids 需要删除的仓库信息ID
      * @return 结果
      */
     @Override
@@ -81,9 +80,9 @@ public class WmsWarehouseServiceImpl implements IWmsWarehouseService
     }
 
     /**
-     * 删除仓库管理信息
+     * 删除仓库信息信息
      * 
-     * @param id 仓库管理ID
+     * @param id 仓库信息ID
      * @return 结果
      */
     @Override

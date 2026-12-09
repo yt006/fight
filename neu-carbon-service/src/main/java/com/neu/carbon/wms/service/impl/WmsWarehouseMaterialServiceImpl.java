@@ -1,28 +1,27 @@
 package com.neu.carbon.wms.service.impl;
 
-import com.neu.carbon.wms.domain.WmsWarehouseMaterial;
-import com.neu.carbon.wms.domain.WmsWarehouseMaterialDetail;
-import com.neu.carbon.wms.mapper.WmsWarehouseMaterialMapper;
-import com.neu.carbon.wms.service.IWmsWarehouseMaterialService;
-import com.neu.common.utils.StringUtils;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
-import java.util.List;
+import com.neu.common.utils.StringUtils;
+import org.springframework.transaction.annotation.Transactional;
+import com.neu.carbon.wms.domain.WmsWarehouseMaterialDetail;
+import com.neu.carbon.wms.mapper.WmsWarehouseMaterialMapper;
+import com.neu.carbon.wms.domain.WmsWarehouseMaterial;
+import com.neu.carbon.wms.service.IWmsWarehouseMaterialService;
 
 /**
  * 仓库物料信息Service业务层处理
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-08
  */
 @Service
 public class WmsWarehouseMaterialServiceImpl implements IWmsWarehouseMaterialService 
 {
     @Autowired
-    private WmsWarehouseMaterialMapper wmsWarehouseMaterialMapper; 
+    private WmsWarehouseMaterialMapper wmsWarehouseMaterialMapper;
 
     /**
      * 查询仓库物料信息
@@ -121,7 +120,6 @@ public class WmsWarehouseMaterialServiceImpl implements IWmsWarehouseMaterialSer
             for (WmsWarehouseMaterialDetail wmsWarehouseMaterialDetail : wmsWarehouseMaterialDetailList)
             {
                 wmsWarehouseMaterialDetail.setWhMaterialId(id);
-                wmsWarehouseMaterialDetail.setWhId(wmsWarehouseMaterial.getWarehouseId());
                 list.add(wmsWarehouseMaterialDetail);
             }
             if (list.size() > 0)
@@ -129,44 +127,5 @@ public class WmsWarehouseMaterialServiceImpl implements IWmsWarehouseMaterialSer
                 wmsWarehouseMaterialMapper.batchWmsWarehouseMaterialDetail(list);
             }
         }
-    }
-    
-    @Transactional
-	@Override
-	public void updateMaterialTotalInventory(Long id) {
-    	updateWarehouseInventory(id);
-	}
-
-	private void updateWarehouseInventory(Long id) {
-		WmsWarehouseMaterial whMaterial = wmsWarehouseMaterialMapper.selectWmsWarehouseMaterialById(id);
-    	List<WmsWarehouseMaterialDetail> whMaterialDetail = whMaterial.getWmsWarehouseMaterialDetailList();
-    	double total = 0;
-    	double lock = 0;
-    	if(whMaterialDetail!=null&&!whMaterialDetail.isEmpty()) {
-    		for(WmsWarehouseMaterialDetail detail:whMaterialDetail)
-    		{
-    			double mtotal = detail.getInventory()==null?0:detail.getInventory();
-    			double mlock = detail.getLockInventory()==null?0:detail.getLockInventory();
-    			total = total+mtotal;
-    			lock = lock+mlock;
-    		}
-    	}
-    	whMaterial.setTotalInventory(total);
-		whMaterial.setFreezeInventory(lock);
-    	wmsWarehouseMaterialMapper.updateWmsWarehouseMaterial(whMaterial);
-	}
-    
-    @Transactional
-	@Override
-	public void updateMaterialTotalInventory(Long warehouseId, Long materialId) {
-    	WmsWarehouseMaterial cond = new WmsWarehouseMaterial();
-    	cond.setWarehouseId(warehouseId);
-    	cond.setMaterialId(materialId);
-    	List<WmsWarehouseMaterial> whMatreialList = wmsWarehouseMaterialMapper.selectWmsWarehouseMaterialList(cond);
-    	if(whMatreialList==null||whMatreialList.isEmpty()) {
-    		return;
-    	}
-    	WmsWarehouseMaterial whMaterial = whMatreialList.get(0);
-    	updateWarehouseInventory(whMaterial.getId());
     }
 }

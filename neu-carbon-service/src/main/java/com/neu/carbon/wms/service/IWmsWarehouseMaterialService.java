@@ -1,14 +1,13 @@
 package com.neu.carbon.wms.service;
 
-import com.neu.carbon.wms.domain.WmsWarehouseMaterial;
-
 import java.util.List;
+import com.neu.carbon.wms.domain.WmsWarehouseMaterial;
 
 /**
  * 仓库物料信息Service接口
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-08
  */
 public interface IWmsWarehouseMaterialService 
 {
@@ -59,16 +58,4 @@ public interface IWmsWarehouseMaterialService
      * @return 结果
      */
     public int deleteWmsWarehouseMaterialById(Long id);
-    
-    /**
-     * 更新物料总库存
-     * @param id
-     */
-    public void updateMaterialTotalInventory(Long id) ;
-    
-    /**
-     * 更新物料总库存
-     * @param id
-     */
-    public void updateMaterialTotalInventory(Long warehouseId,Long materialId) ;
 }

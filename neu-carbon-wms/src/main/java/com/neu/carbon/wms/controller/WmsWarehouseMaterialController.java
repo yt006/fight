@@ -20,58 +20,58 @@ import java.util.List;
 
 /**
  * 仓库物料信息Controller
- *
- * @author neusoft
- * @date 2022-06-24
+ * 
+ * @author neuedu
+ * @date 2026-12-08
  */
-@Api(tags = {"智能仓储WMS-物料库存"})
+@Api(tags = {"仓库物料信息"})
 @RestController
 @RequestMapping("/material/materialInventory")
-public class WmsWarehouseMaterialController extends BaseController {
+public class WmsWarehouseMaterialController extends BaseController
+{
     @Autowired
     private IWmsWarehouseMaterialService wmsWarehouseMaterialService;
     @Autowired
     private IWmsMaterialInfoService wmsMaterialInfoService;
     @Autowired
-    private IWmsWarehouseService warehouseService;
+    private IWmsWarehouseService wmsWarehouseService;
+    //库区管理
     @Autowired
-    private IWmsWarehouseRegionService whRegionService;
+    private IWmsWarehouseRegionService wmsWarehouseRegionService;
+    //库位管理
     @Autowired
-    private IWmsWarehouseLocationService whLocationService;
+    private IWmsWarehouseLocationService wmsWarehouseLocationService;
 
     /**
      * 查询仓库物料信息列表
      */
     @GetMapping("/list")
     @ApiOperation("查询仓库物料信息列表")
-    @DynamicResponseParameters(name = "materialMaterialInventoryList",
-            properties = {
-                    @DynamicParameter(name = "total", value = "总记录数"),
-                    @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
-                    @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = WmsWarehouseMaterial.class),
-                    @DynamicParameter(name = "msg", value = "返回消息内容")
-            })
-    public TableDataInfo list(WmsWarehouseMaterial wmsWarehouseMaterial) {
+    @DynamicResponseParameters(properties = {
+	        @DynamicParameter(name = "total", value = "总记录数"),
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = WmsWarehouseMaterial.class),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    public TableDataInfo list(WmsWarehouseMaterial wmsWarehouseMaterial)
+    {
         startPage();
         List<WmsWarehouseMaterial> list = wmsWarehouseMaterialService.selectWmsWarehouseMaterialList(wmsWarehouseMaterial);
-
-        list.stream().forEach(whMaterial -> {
-            //获取物料档案信息
-            WmsMaterialInfo material = wmsMaterialInfoService.selectWmsMaterialInfoById(whMaterial.getMaterialId());
-            if (material != null) {
-                whMaterial.setMaterialCode(material.getCode());
-                whMaterial.setMaterialModel(material.getModel());
-                whMaterial.setMaterialName(material.getName());
-                whMaterial.setMaterialPrice(material.getPrice());
-                whMaterial.setMaterialSpecification(material.getSpecification());
-                whMaterial.setMaterialUnit(material.getUnit());
+        for (WmsWarehouseMaterial w : list) {
+            WmsMaterialInfo info = wmsMaterialInfoService.selectWmsMaterialInfoById(w.getMaterialId());
+            if(info!=null){
+                w.setMaterialCode(info.getCode());
+                w.setMaterialName(info.getName());
+                w.setMaterialModel(info.getModel());
+                w.setMaterialSpecification(info.getSpecification());
+                w.setMaterialUnit(info.getUnit());
+                w.setMaterialPrice(info.getPrice());
             }
-            //设置仓库信息
-            WmsWarehouse wh = warehouseService.selectWmsWarehouseById(whMaterial.getWarehouseId());
-            if (wh != null) {
-                whMaterial.setWarehouseName(wh.getName());
+            WmsWarehouse byId = wmsWarehouseService.selectWmsWarehouseById(w.getWarehouseId());
+            if(byId!=null){
+                w.setWarehouseName(byId.getName());
             }
-        });
+        }
         return getDataTable(list);
     }
 
@@ -86,25 +86,9 @@ public class WmsWarehouseMaterialController extends BaseController {
     @PreAuthorize("@ss.hasPermi('material:materialInventory:export')")
     @Log(title = "仓库物料信息", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult export(WmsWarehouseMaterial wmsWarehouseMaterial) {
+    public AjaxResult export(WmsWarehouseMaterial wmsWarehouseMaterial)
+    {
         List<WmsWarehouseMaterial> list = wmsWarehouseMaterialService.selectWmsWarehouseMaterialList(wmsWarehouseMaterial);
-        list.stream().forEach(whMaterial -> {
-            //获取物料档案信息
-            WmsMaterialInfo material = wmsMaterialInfoService.selectWmsMaterialInfoById(whMaterial.getMaterialId());
-            if (material != null) {
-                whMaterial.setMaterialCode(material.getCode());
-                whMaterial.setMaterialModel(material.getModel());
-                whMaterial.setMaterialName(material.getName());
-                whMaterial.setMaterialPrice(material.getPrice());
-                whMaterial.setMaterialSpecification(material.getSpecification());
-                whMaterial.setMaterialUnit(material.getUnit());
-            }
-            //设置仓库信息
-            WmsWarehouse wh = warehouseService.selectWmsWarehouseById(whMaterial.getWarehouseId());
-            if (wh != null) {
-                whMaterial.setWarehouseName(wh.getName());
-            }
-        });
         ExcelUtil<WmsWarehouseMaterial> util = new ExcelUtil<WmsWarehouseMaterial>(WmsWarehouseMaterial.class);
         return util.exportExcel(list, "materialInventory");
     }
@@ -113,55 +97,27 @@ public class WmsWarehouseMaterialController extends BaseController {
      * 获取仓库物料信息详细信息
      */
     @ApiOperation("获取仓库物料信息详细信息")
-    @DynamicResponseParameters(name = "materialMaterialInventoryGet",
-            properties = {
-                    @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
-                    @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = WmsWarehouseMaterial.class),
-                    @DynamicParameter(name = "msg", value = "返回消息内容")
-            })
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = WmsWarehouseMaterial.class),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id) {
-        WmsWarehouseMaterial wmsWarehouseMaterial = wmsWarehouseMaterialService.selectWmsWarehouseMaterialById(id);
-        WmsMaterialInfo material = wmsMaterialInfoService.selectWmsMaterialInfoById(wmsWarehouseMaterial.getMaterialId());
-        //设置物料信息
-        if (material != null) {
-            wmsWarehouseMaterial.setMaterialCode(material.getCode());
-            wmsWarehouseMaterial.setMaterialModel(material.getModel());
-            wmsWarehouseMaterial.setMaterialName(material.getName());
-            wmsWarehouseMaterial.setMaterialPrice(material.getPrice());
-            wmsWarehouseMaterial.setMaterialSpecification(material.getSpecification());
-            wmsWarehouseMaterial.setMaterialUnit(material.getUnit());
+    public AjaxResult getInfo(@PathVariable("id") Long id)
+    {
+        WmsWarehouseMaterial material = wmsWarehouseMaterialService.selectWmsWarehouseMaterialById(id);
+        List<WmsWarehouseMaterialDetail> list = material.getWmsWarehouseMaterialDetailList();
+        for (WmsWarehouseMaterialDetail detail : list) {
+            WmsWarehouseLocation byId = wmsWarehouseLocationService.selectWmsWarehouseLocationById(detail.getWhLocationId());
+            if(byId!=null){
+                detail.setWhLocationName(byId.getName());
+            }
+            WmsWarehouseRegion region = wmsWarehouseRegionService.selectWmsWarehouseRegionById(detail.getWhRegionId());
+            if(region!=null){
+                detail.setWhRegionName(region.getName());
+            }
         }
-
-        List<WmsWarehouseMaterialDetail> detailList = wmsWarehouseMaterial.getWmsWarehouseMaterialDetailList();
-        if (detailList != null && !detailList.isEmpty()) {
-            detailList.stream().forEach(detail -> {
-                //设置物料信息
-                if (material != null) {
-                    detail.setMaterialCategoryId(material.getCategoryId());
-                    detail.setMaterialId(material.getId());
-                    detail.setMaterialCode(material.getCode());
-                    detail.setMaterialModel(material.getModel());
-                    detail.setMaterialName(material.getName());
-                    detail.setMaterialSpecification(material.getSpecification());
-                    detail.setMaterialUnit(material.getUnit());
-                }
-                //设置仓库信息
-                WmsWarehouse wh = warehouseService.selectWmsWarehouseById(detail.getWhId());
-                if (wh != null) {
-                    detail.setWarehouseName(wh.getName());
-                }
-                WmsWarehouseRegion region = whRegionService.selectWmsWarehouseRegionById(detail.getWhRegionId());
-                if (region != null) {
-                    detail.setWhRegionName(region.getName());
-                }
-                WmsWarehouseLocation location = whLocationService.selectWmsWarehouseLocationById(detail.getWhLocationId());
-                if (location != null) {
-                    detail.setWhLocationName(location.getName());
-                }
-            });
-        }
-        return AjaxResult.success(wmsWarehouseMaterial);
+        return AjaxResult.success(material);
     }
 
     /**
@@ -175,14 +131,8 @@ public class WmsWarehouseMaterialController extends BaseController {
     @PreAuthorize("@ss.hasPermi('material:materialInventory:add')")
     @Log(title = "仓库物料信息", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody WmsWarehouseMaterial wmsWarehouseMaterial) {
-        WmsWarehouseMaterial condition = new WmsWarehouseMaterial();
-        condition.setMaterialId(wmsWarehouseMaterial.getMaterialId());
-        condition.setWarehouseId(wmsWarehouseMaterial.getMaterialId());
-        List<WmsWarehouseMaterial> list = wmsWarehouseMaterialService.selectWmsWarehouseMaterialList(condition);
-        if (list != null && !list.isEmpty()) {
-            return AjaxResult.error("当前仓库中已有此物料库存，不能再添加");
-        }
+    public AjaxResult add(@RequestBody WmsWarehouseMaterial wmsWarehouseMaterial)
+    {
         return toAjax(wmsWarehouseMaterialService.insertWmsWarehouseMaterial(wmsWarehouseMaterial));
     }
 
@@ -197,7 +147,8 @@ public class WmsWarehouseMaterialController extends BaseController {
     @PreAuthorize("@ss.hasPermi('material:materialInventory:edit')")
     @Log(title = "仓库物料信息", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody WmsWarehouseMaterial wmsWarehouseMaterial) {
+    public AjaxResult edit(@RequestBody WmsWarehouseMaterial wmsWarehouseMaterial)
+    {
         return toAjax(wmsWarehouseMaterialService.updateWmsWarehouseMaterial(wmsWarehouseMaterial));
     }
 
@@ -211,8 +162,9 @@ public class WmsWarehouseMaterialController extends BaseController {
     })
     @PreAuthorize("@ss.hasPermi('material:materialInventory:remove')")
     @Log(title = "仓库物料信息", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids) {
+	@DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids)
+    {
         return toAjax(wmsWarehouseMaterialService.deleteWmsWarehouseMaterialByIds(ids));
     }
 }

@@ -1,25 +1,27 @@
 package com.neu.carbon.wms.domain;
 
-import com.neu.common.annotation.Excel;
-import com.neu.common.core.domain.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.neu.common.annotation.Excel;
+import com.neu.common.core.domain.BaseEntity;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
 /**
- * 仓库管理对象 wms_warehouse
+ * 仓库信息对象 wms_warehouse
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-09
  */
-@ApiModel("仓库管理")
+@ApiModel("仓库信息")
 public class WmsWarehouse extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 编码 */

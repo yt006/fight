@@ -1,15 +1,14 @@
 package com.neu.carbon.wms.mapper;
 
+import java.util.List;
 import com.neu.carbon.wms.domain.WmsWarehouseMaterial;
 import com.neu.carbon.wms.domain.WmsWarehouseMaterialDetail;
-
-import java.util.List;
 
 /**
  * 仓库物料信息Mapper接口
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-08
  */
 public interface WmsWarehouseMaterialMapper 
 {
