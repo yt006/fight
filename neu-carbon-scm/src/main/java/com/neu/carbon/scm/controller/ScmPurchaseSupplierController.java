@@ -28,7 +28,7 @@ import java.util.List;
  */
 @Api(tags = {"供应商"})
 @RestController
-@RequestMapping("/purchase/supplierAudit")
+@RequestMapping({"/purchase/supplierAudit","/purchase/supplier"})
 public class ScmPurchaseSupplierController extends BaseController
 {
     @Autowired

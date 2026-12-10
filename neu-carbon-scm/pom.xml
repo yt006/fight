@@ -32,5 +32,9 @@
             <groupId>com.neu</groupId>
             <artifactId>neu-carbon-service</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.neu</groupId>
+            <artifactId>neu-carbon-wms</artifactId>
+        </dependency>
     </dependencies>
 </project>

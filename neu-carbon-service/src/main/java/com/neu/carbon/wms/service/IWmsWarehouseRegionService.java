@@ -1,61 +1,60 @@
 package com.neu.carbon.wms.service;
 
+import java.util.List;
 import com.neu.carbon.wms.domain.WmsWarehouseRegion;
 
-import java.util.List;
-
 /**
- * 库区管理Service接口
+ * 库区信息Service接口
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-10
  */
 public interface IWmsWarehouseRegionService 
 {
     /**
-     * 查询库区管理
+     * 查询库区信息
      * 
-     * @param id 库区管理ID
-     * @return 库区管理
+     * @param id 库区信息ID
+     * @return 库区信息
      */
     public WmsWarehouseRegion selectWmsWarehouseRegionById(Long id);
 
     /**
-     * 查询库区管理列表
+     * 查询库区信息列表
      * 
-     * @param wmsWarehouseRegion 库区管理
-     * @return 库区管理集合
+     * @param wmsWarehouseRegion 库区信息
+     * @return 库区信息集合
      */
     public List<WmsWarehouseRegion> selectWmsWarehouseRegionList(WmsWarehouseRegion wmsWarehouseRegion);
 
     /**
-     * 新增库区管理
+     * 新增库区信息
      * 
-     * @param wmsWarehouseRegion 库区管理
+     * @param wmsWarehouseRegion 库区信息
      * @return 结果
      */
     public int insertWmsWarehouseRegion(WmsWarehouseRegion wmsWarehouseRegion);
 
     /**
-     * 修改库区管理
+     * 修改库区信息
      * 
-     * @param wmsWarehouseRegion 库区管理
+     * @param wmsWarehouseRegion 库区信息
      * @return 结果
      */
     public int updateWmsWarehouseRegion(WmsWarehouseRegion wmsWarehouseRegion);
 
     /**
-     * 批量删除库区管理
+     * 批量删除库区信息
      * 
-     * @param ids 需要删除的库区管理ID
+     * @param ids 需要删除的库区信息ID
      * @return 结果
      */
     public int deleteWmsWarehouseRegionByIds(Long[] ids);
 
     /**
-     * 删除库区管理信息
+     * 删除库区信息信息
      * 
-     * @param id 库区管理ID
+     * @param id 库区信息ID
      * @return 结果
      */
     public int deleteWmsWarehouseRegionById(Long id);

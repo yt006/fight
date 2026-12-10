@@ -1,19 +1,20 @@
 package com.neu.carbon.wms.domain;
 
-import com.neu.common.annotation.Excel;
-import com.neu.common.core.domain.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.neu.common.annotation.Excel;
+import com.neu.common.core.domain.BaseEntity;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
 /**
- * 库区管理对象 wms_warehouse_region
+ * 库区信息对象 wms_warehouse_region
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-10
  */
-@ApiModel("库区管理")
+@ApiModel("库区信息")
 public class WmsWarehouseRegion extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -25,6 +26,7 @@ public class WmsWarehouseRegion extends BaseEntity
 
     /** 仓库编号 */
     @ApiModelProperty("仓库编号")
+    @Excel(name = "仓库编号")
     private Long warehouseId;
 
     /** 编码 */
@@ -36,9 +38,6 @@ public class WmsWarehouseRegion extends BaseEntity
     @ApiModelProperty("库区名称")
     @Excel(name = "库区名称")
     private String name;
-    
-    @ApiModelProperty("仓库名称")
-    private String warehouseName;
 
     public void setId(Long id) 
     {
@@ -77,15 +76,7 @@ public class WmsWarehouseRegion extends BaseEntity
         return name;
     }
 
-    public String getWarehouseName() {
-		return warehouseName;
-	}
-
-	public void setWarehouseName(String warehouseName) {
-		this.warehouseName = warehouseName;
-	}
-
-	@Override
+    @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())

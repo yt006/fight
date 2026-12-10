@@ -1,4 +1,4 @@
-package com.neu.carbon.scm.domain;
+package com.neu.carbon.wms.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.neu.common.annotation.Excel;
@@ -9,12 +9,13 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 入库申请对象 wms_in_warehouse_apply
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-09
  */
 @ApiModel("入库申请")
 public class WmsInWarehouseApply extends BaseEntity
@@ -28,33 +29,36 @@ public class WmsInWarehouseApply extends BaseEntity
 
     /** 流水号 */
     @ApiModelProperty("流水号")
+    @Excel(name = "流水号")
     private String serialNo;
 
     /** 业务单据编号 */
     @ApiModelProperty("业务单据编号")
     private Long bizBillId;
 
-    /** 业务类型 */
-    @ApiModelProperty("业务类型")
-    @Excel(name = "业务类型")
+    /** 业务类型：1生产入库2采购入库3领料出库4发货出库 */
+    @ApiModelProperty("业务类型：1生产入库2采购入库3领料出库4发货出库")
+    @Excel(name = "业务类型：1生产入库2采购入库3领料出库4发货出库")
     private String bizType;
 
     /** 供应商编号 */
     @ApiModelProperty("供应商编号")
+    @Excel(name = "供应商编号")
     private Long supplierId;
 
     /** 合同编号 */
     @ApiModelProperty("合同编号")
+    @Excel(name = "合同编号")
     private Long contractId;
 
-    /** 合同类型 */
-    @ApiModelProperty("合同类型")
-    @Excel(name = "合同类型")
+    /** 合同类型：1采购合同2销售合同 */
+    @ApiModelProperty("合同类型：1采购合同2销售合同")
+    @Excel(name = "合同类型：1采购合同2销售合同")
     private String contractType;
 
-    /** 申请类型 */
-    @ApiModelProperty("申请类型")
-    @Excel(name = "申请类型")
+    /** 申请类型：1入库单2出库单3补货单4发货单 */
+    @ApiModelProperty("申请类型：1入库单2出库单3补货单4发货单")
+    @Excel(name = "申请类型：1入库单2出库单3补货单4发货单")
     private String applyType;
 
     /** 申请人 */
@@ -68,9 +72,9 @@ public class WmsInWarehouseApply extends BaseEntity
     @Excel(name = "申请日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date applyTime;
 
-    /** 申请状态 */
-    @ApiModelProperty("申请状态")
-    @Excel(name = "申请状态")
+    /** 申请状态：0未提交1待审核2已审核 */
+    @ApiModelProperty("申请状态：0未提交1待审核2已审核")
+    @Excel(name = "申请状态：0未提交1待审核2已审核")
     private String applyStatus;
 
     /** 审核人 */
@@ -84,9 +88,9 @@ public class WmsInWarehouseApply extends BaseEntity
     @Excel(name = "审核日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date auditTime;
 
-    /** 审核状态 */
-    @ApiModelProperty("审核状态")
-    @Excel(name = "审核状态")
+    /** 审核状态：0驳回1通过 */
+    @ApiModelProperty("审核状态：0驳回1通过")
+    @Excel(name = "审核状态：0驳回1通过")
     private String auditStatus;
 
     /** 审核意见 */
@@ -97,44 +101,51 @@ public class WmsInWarehouseApply extends BaseEntity
     @ApiModelProperty("单据状态：0未入库1已入库")
     private String billStatus;
 
-//    private String appliId;
+    /** 业务单据号（页面展示用） */
+    @ApiModelProperty("业务单据号")
     private String bizId;
+
+    /** 供应商名称（页面展示用） */
+    @ApiModelProperty("供应商名称")
     private String supplierName;
+
+    /** 合同编号（页面展示用） */
+    @ApiModelProperty("合同编号")
     private String contractNum;
 
-//    public String getAppliId() {
-//        return appliId;
-//    }
-//
-//    public void setAppliId(String appliId) {
-//        this.appliId = appliId;
-//    }
+    private  String serialId;
+    private String applyUserName;
+    private String auditUserName;
 
-    public String getBizId() {
-        return bizId;
+    public String getSerialId() {
+        return serialId;
     }
 
-    public void setBizId(String bizId) {
-        this.bizId = bizId;
+    public void setSerialId(String serialId) {
+        this.serialId = serialId;
     }
 
-    public String getSupplierName() {
-        return supplierName;
+    public String getApplyUserName() {
+        return applyUserName;
     }
 
-    public void setSupplierName(String supplierName) {
-        this.supplierName = supplierName;
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
     }
 
-    public String getContractNum() {
-        return contractNum;
+    public String getAuditUserName() {
+        return auditUserName;
     }
 
-    public void setContractNum(String contractNum) {
-        this.contractNum = contractNum;
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
     }
 
-    public void setId(Long id)
+    /** 入库申请明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList;
+
+    public void setId(Long id) 
     {
         this.id = id;
     }
@@ -279,6 +290,46 @@ public class WmsInWarehouseApply extends BaseEntity
         return billStatus;
     }
 
+    public void setBizId(String bizId) 
+    {
+        this.bizId = bizId;
+    }
+
+    public String getBizId() 
+    {
+        return bizId;
+    }
+
+    public void setSupplierName(String supplierName) 
+    {
+        this.supplierName = supplierName;
+    }
+
+    public String getSupplierName() 
+    {
+        return supplierName;
+    }
+
+    public void setContractNum(String contractNum) 
+    {
+        this.contractNum = contractNum;
+    }
+
+    public String getContractNum() 
+    {
+        return contractNum;
+    }
+
+    public List<WmsInWarehouseApplyDetail> getWmsInWarehouseApplyDetailList()
+    {
+        return wmsInWarehouseApplyDetailList;
+    }
+
+    public void setWmsInWarehouseApplyDetailList(List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList)
+    {
+        this.wmsInWarehouseApplyDetailList = wmsInWarehouseApplyDetailList;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -299,6 +350,7 @@ public class WmsInWarehouseApply extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("billStatus", getBillStatus())
+            .append("wmsInWarehouseApplyDetailList", getWmsInWarehouseApplyDetailList())
             .toString();
     }
 }

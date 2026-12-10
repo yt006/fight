@@ -1,17 +1,21 @@
-package com.neu.carbon.scm.service.impl;
+package com.neu.carbon.wms.service.impl;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.neu.carbon.scm.mapper.WmsInWarehouseApplyMapper;
-import com.neu.carbon.scm.domain.WmsInWarehouseApply;
-import com.neu.carbon.scm.service.IWmsInWarehouseApplyService;
+import java.util.ArrayList;
+import com.neu.common.utils.StringUtils;
+import org.springframework.transaction.annotation.Transactional;
+import com.neu.carbon.wms.domain.WmsInWarehouseApply;
+import com.neu.carbon.wms.domain.WmsInWarehouseApplyDetail;
+import com.neu.carbon.wms.mapper.WmsInWarehouseApplyMapper;
+import com.neu.carbon.wms.service.IWmsInWarehouseApplyService;
 
 /**
  * 入库申请Service业务层处理
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-09
  */
 @Service
 public class WmsInWarehouseApplyServiceImpl implements IWmsInWarehouseApplyService 
@@ -49,10 +53,13 @@ public class WmsInWarehouseApplyServiceImpl implements IWmsInWarehouseApplyServi
      * @param wmsInWarehouseApply 入库申请
      * @return 结果
      */
+    @Transactional
     @Override
     public int insertWmsInWarehouseApply(WmsInWarehouseApply wmsInWarehouseApply)
     {
-        return wmsInWarehouseApplyMapper.insertWmsInWarehouseApply(wmsInWarehouseApply);
+        int rows = wmsInWarehouseApplyMapper.insertWmsInWarehouseApply(wmsInWarehouseApply);
+        insertWmsInWarehouseApplyDetail(wmsInWarehouseApply);
+        return rows;
     }
 
     /**
@@ -61,9 +68,12 @@ public class WmsInWarehouseApplyServiceImpl implements IWmsInWarehouseApplyServi
      * @param wmsInWarehouseApply 入库申请
      * @return 结果
      */
+    @Transactional
     @Override
     public int updateWmsInWarehouseApply(WmsInWarehouseApply wmsInWarehouseApply)
     {
+        wmsInWarehouseApplyMapper.deleteWmsInWarehouseApplyDetailByApplyId(wmsInWarehouseApply.getId());
+        insertWmsInWarehouseApplyDetail(wmsInWarehouseApply);
         return wmsInWarehouseApplyMapper.updateWmsInWarehouseApply(wmsInWarehouseApply);
     }
 
@@ -73,9 +83,11 @@ public class WmsInWarehouseApplyServiceImpl implements IWmsInWarehouseApplyServi
      * @param ids 需要删除的入库申请ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteWmsInWarehouseApplyByIds(Long[] ids)
     {
+        wmsInWarehouseApplyMapper.deleteWmsInWarehouseApplyDetailByApplyIds(ids);
         return wmsInWarehouseApplyMapper.deleteWmsInWarehouseApplyByIds(ids);
     }
 
@@ -85,9 +97,35 @@ public class WmsInWarehouseApplyServiceImpl implements IWmsInWarehouseApplyServi
      * @param id 入库申请ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteWmsInWarehouseApplyById(Long id)
     {
+        wmsInWarehouseApplyMapper.deleteWmsInWarehouseApplyDetailByApplyId(id);
         return wmsInWarehouseApplyMapper.deleteWmsInWarehouseApplyById(id);
+    }
+
+    /**
+     * 新增入库申请明细信息
+     * 
+     * @param wmsInWarehouseApply 入库申请对象
+     */
+    public void insertWmsInWarehouseApplyDetail(WmsInWarehouseApply wmsInWarehouseApply)
+    {
+        List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList = wmsInWarehouseApply.getWmsInWarehouseApplyDetailList();
+        Long id = wmsInWarehouseApply.getId();
+        if (StringUtils.isNotNull(wmsInWarehouseApplyDetailList))
+        {
+            List<WmsInWarehouseApplyDetail> list = new ArrayList<WmsInWarehouseApplyDetail>();
+            for (WmsInWarehouseApplyDetail wmsInWarehouseApplyDetail : wmsInWarehouseApplyDetailList)
+            {
+                wmsInWarehouseApplyDetail.setApplyId(id);
+                list.add(wmsInWarehouseApplyDetail);
+            }
+            if (list.size() > 0)
+            {
+                wmsInWarehouseApplyMapper.batchWmsInWarehouseApplyDetail(list);
+            }
+        }
     }
 }

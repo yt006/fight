@@ -1,13 +1,14 @@
-package com.neu.carbon.scm.service;
+package com.neu.carbon.wms.service;
 
 import java.util.List;
-import com.neu.carbon.scm.domain.WmsInWarehouseApply;
+
+import com.neu.carbon.wms.domain.WmsInWarehouseApply;
 
 /**
  * 入库申请Service接口
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-09
  */
 public interface IWmsInWarehouseApplyService 
 {

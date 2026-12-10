@@ -5,17 +5,18 @@ import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.neu.carbon.scm.domain.ScmPurchaseArrive;
 import com.neu.carbon.scm.domain.ScmPurchaseContract;
 import com.neu.carbon.scm.domain.ScmPurchaseSupplier;
-import com.neu.carbon.scm.domain.WmsInWarehouseApply;
 import com.neu.carbon.scm.service.IScmPurchaseArriveService;
 import com.neu.carbon.scm.service.IScmPurchaseContractService;
 import com.neu.carbon.scm.service.IScmPurchaseSupplierService;
-import com.neu.carbon.scm.service.IWmsInWarehouseApplyService;
+import com.neu.carbon.wms.domain.WmsInWarehouseApply;
+import com.neu.carbon.wms.service.IWmsInWarehouseApplyService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
 import com.neu.common.core.page.TableDataInfo;
 import com.neu.common.enums.BusinessType;
 import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +32,7 @@ import java.util.List;
  * @date 2026-12-01
  */
 @Api(tags = {"入库申请"})
-@RestController
+@RestController("wmsInWarehouseApplyAuditController")
 @RequestMapping("/wmsApply/inWarehouseApplyAudit")
 public class WmsInWarehouseApplyController extends BaseController
 {
@@ -43,6 +44,9 @@ public class WmsInWarehouseApplyController extends BaseController
     private IScmPurchaseSupplierService scmPurchaseSupplierService;
     @Autowired
     private IScmPurchaseContractService scmPurchaseContractService;
+    @Autowired
+    private ISysUserService  sysUserService;
+
     /**
      * 查询入库申请列表
      */
@@ -72,6 +76,7 @@ public class WmsInWarehouseApplyController extends BaseController
             if (contract != null) {
                 w.setContractNum(contract.getContractNo());
             }
+
         }
         return getDataTable(list);
     }

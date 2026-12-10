@@ -1,18 +1,17 @@
 package com.neu.carbon.wms.service.impl;
 
-import com.neu.carbon.wms.domain.WmsWarehouseLocation;
-import com.neu.carbon.wms.mapper.WmsWarehouseLocationMapper;
-import com.neu.carbon.wms.service.IWmsWarehouseLocationService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import com.neu.carbon.wms.mapper.WmsWarehouseLocationMapper;
+import com.neu.carbon.wms.domain.WmsWarehouseLocation;
+import com.neu.carbon.wms.service.IWmsWarehouseLocationService;
 
 /**
- * 库位管理Service业务层处理
+ * 库位信息Service业务层处理
  * 
- * @author neusoft
- * @date 2022-06-24
+ * @author neuedu
+ * @date 2026-12-10
  */
 @Service
 public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationService 
@@ -21,10 +20,10 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     private WmsWarehouseLocationMapper wmsWarehouseLocationMapper;
 
     /**
-     * 查询库位管理
+     * 查询库位信息
      * 
-     * @param id 库位管理ID
-     * @return 库位管理
+     * @param id 库位信息ID
+     * @return 库位信息
      */
     @Override
     public WmsWarehouseLocation selectWmsWarehouseLocationById(Long id)
@@ -33,10 +32,10 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     }
 
     /**
-     * 查询库位管理列表
+     * 查询库位信息列表
      * 
-     * @param wmsWarehouseLocation 库位管理
-     * @return 库位管理
+     * @param wmsWarehouseLocation 库位信息
+     * @return 库位信息
      */
     @Override
     public List<WmsWarehouseLocation> selectWmsWarehouseLocationList(WmsWarehouseLocation wmsWarehouseLocation)
@@ -45,9 +44,9 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     }
 
     /**
-     * 新增库位管理
+     * 新增库位信息
      * 
-     * @param wmsWarehouseLocation 库位管理
+     * @param wmsWarehouseLocation 库位信息
      * @return 结果
      */
     @Override
@@ -57,9 +56,9 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     }
 
     /**
-     * 修改库位管理
+     * 修改库位信息
      * 
-     * @param wmsWarehouseLocation 库位管理
+     * @param wmsWarehouseLocation 库位信息
      * @return 结果
      */
     @Override
@@ -69,9 +68,9 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     }
 
     /**
-     * 批量删除库位管理
+     * 批量删除库位信息
      * 
-     * @param ids 需要删除的库位管理ID
+     * @param ids 需要删除的库位信息ID
      * @return 结果
      */
     @Override
@@ -81,9 +80,9 @@ public class WmsWarehouseLocationServiceImpl implements IWmsWarehouseLocationSer
     }
 
     /**
-     * 删除库位管理信息
+     * 删除库位信息信息
      * 
-     * @param id 库位管理ID
+     * @param id 库位信息ID
      * @return 结果
      */
     @Override

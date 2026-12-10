@@ -1,13 +1,15 @@
-package com.neu.carbon.scm.mapper;
+package com.neu.carbon.wms.mapper;
 
 import java.util.List;
-import com.neu.carbon.scm.domain.WmsInWarehouseApply;
+
+import com.neu.carbon.wms.domain.WmsInWarehouseApply;
+import com.neu.carbon.wms.domain.WmsInWarehouseApplyDetail;
 
 /**
  * 入库申请Mapper接口
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-09
  */
 public interface WmsInWarehouseApplyMapper 
 {
@@ -58,4 +60,29 @@ public interface WmsInWarehouseApplyMapper
      * @return 结果
      */
     public int deleteWmsInWarehouseApplyByIds(Long[] ids);
+
+    /**
+     * 批量删除入库申请明细
+     * 
+     * @param ids 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsInWarehouseApplyDetailByApplyIds(Long[] ids);
+    
+    /**
+     * 批量新增入库申请明细
+     * 
+     * @param wmsInWarehouseApplyDetailList 入库申请明细列表
+     * @return 结果
+     */
+    public int batchWmsInWarehouseApplyDetail(List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList);
+    
+
+    /**
+     * 通过入库申请ID删除入库申请明细信息
+     * 
+     * @param id 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsInWarehouseApplyDetailByApplyId(Long id);
 }
