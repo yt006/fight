@@ -1,13 +1,13 @@
-package com.neu.carbon.scm.service;
+package com.neu.carbon.wms.service;
 
 import java.util.List;
-import com.neu.carbon.scm.domain.WmsReplenishApply;
+import com.neu.carbon.wms.domain.WmsReplenishApply;
 
 /**
  * 补货申请Service接口
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-10
  */
 public interface IWmsReplenishApplyService 
 {

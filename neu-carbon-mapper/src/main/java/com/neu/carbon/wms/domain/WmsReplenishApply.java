@@ -1,20 +1,21 @@
-package com.neu.carbon.scm.domain;
+package com.neu.carbon.wms.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
+import java.util.List;
 
 /**
  * 补货申请对象 wms_replenish_apply
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-10
  */
 @ApiModel("补货申请")
 public class WmsReplenishApply extends BaseEntity
@@ -26,9 +27,9 @@ public class WmsReplenishApply extends BaseEntity
     @Excel(name = "编号")
     private Long id;
 
-    /** 流水号 */
-    @ApiModelProperty("流水号")
-    @Excel(name = "流水号")
+    /** 单据号 */
+    @ApiModelProperty("单据号")
+    @Excel(name = "单据号")
     private String serialNo;
 
     /** 状态 */
@@ -75,6 +76,29 @@ public class WmsReplenishApply extends BaseEntity
     /** 是否生成采购申请1是0否 */
     @ApiModelProperty("是否生成采购申请1是0否")
     private String purchaseApplyFlag;
+
+    private String applyUserName;
+    private String auditUserName;
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    /** 补货申请明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<WmsReplenishApplyDetail> wmsReplenishApplyDetailList;
 
     public void setId(Long id) 
     {
@@ -176,6 +200,16 @@ public class WmsReplenishApply extends BaseEntity
         return purchaseApplyFlag;
     }
 
+    public List<WmsReplenishApplyDetail> getWmsReplenishApplyDetailList()
+    {
+        return wmsReplenishApplyDetailList;
+    }
+
+    public void setWmsReplenishApplyDetailList(List<WmsReplenishApplyDetail> wmsReplenishApplyDetailList)
+    {
+        this.wmsReplenishApplyDetailList = wmsReplenishApplyDetailList;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -191,6 +225,7 @@ public class WmsReplenishApply extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("purchaseApplyFlag", getPurchaseApplyFlag())
+            .append("wmsReplenishApplyDetailList", getWmsReplenishApplyDetailList())
             .toString();
     }
 }

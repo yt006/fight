@@ -1,13 +1,15 @@
-package com.neu.carbon.scm.mapper;
+package com.neu.carbon.wms.mapper;
+
+import com.neu.carbon.wms.domain.WmsReplenishApply;
+import com.neu.carbon.wms.domain.WmsReplenishApplyDetail;
 
 import java.util.List;
-import com.neu.carbon.scm.domain.WmsReplenishApply;
 
 /**
  * 补货申请Mapper接口
  * 
  * @author neuedu
- * @date 2026-12-01
+ * @date 2026-12-10
  */
 public interface WmsReplenishApplyMapper 
 {
@@ -58,4 +60,29 @@ public interface WmsReplenishApplyMapper
      * @return 结果
      */
     public int deleteWmsReplenishApplyByIds(Long[] ids);
+
+    /**
+     * 批量删除补货申请明细
+     * 
+     * @param ids 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsReplenishApplyDetailByApplyIds(Long[] ids);
+    
+    /**
+     * 批量新增补货申请明细
+     * 
+     * @param wmsReplenishApplyDetailList 补货申请明细列表
+     * @return 结果
+     */
+    public int batchWmsReplenishApplyDetail(List<WmsReplenishApplyDetail> wmsReplenishApplyDetailList);
+    
+
+    /**
+     * 通过补货申请ID删除补货申请明细信息
+     * 
+     * @param id 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsReplenishApplyDetailByApplyId(Long id);
 }
