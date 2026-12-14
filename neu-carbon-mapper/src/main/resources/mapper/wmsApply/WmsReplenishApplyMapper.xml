@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectWmsReplenishApplyVo"/>
         <where>  
             <if test="serialNo != null  and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
-            <if test="status != null  and status != ''"> and status like concat('%', #{status}, '%')</if>
+            <if test="status != null  and status != ''"> and w.status like concat('%', #{status}, '%')</if>
             <if test="applyUserName != null  and applyUserName != ''"> and m.nick_name like concat('%', #{applyUserName}, '%')</if>
             <if test="params.beginApplyTime != null and params.beginApplyTime != '' and params.endApplyTime != null and params.endApplyTime != ''"> and apply_time between #{params.beginApplyTime} and #{params.endApplyTime}</if>
             <if test="applyStatus != null  and applyStatus != ''"> and apply_status like concat('%', #{applyStatus}, '%')</if>

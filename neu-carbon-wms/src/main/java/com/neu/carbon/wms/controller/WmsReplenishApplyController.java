@@ -31,7 +31,7 @@ import java.util.List;
  */
 @Api(tags = {"补货申请"})
 @RestController
-@RequestMapping("/wmsApply/replenishApply")
+@RequestMapping({"/wmsApply/replenishApply","wmsApply/replenishApplyAudit"})
 public class WmsReplenishApplyController extends BaseController
 {
     @Autowired
